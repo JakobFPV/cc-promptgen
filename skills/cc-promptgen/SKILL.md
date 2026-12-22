@@ -1,9 +1,9 @@
 ---
-name: code-prompt-writer
-description: Turns a rough idea, concept, feature, or bug into a ready-to-paste prompt for Claude Code. Use whenever the user invokes /code-prompt-writer, asks to write, draft, or improve a prompt for Claude Code, or says they want Claude Code to build, fix, or change something and need the instructions for it, even if they don't use the word "prompt". The output is the prompt itself, not the finished code.
+name: cc-promptgen
+description: Turns a rough idea, concept, feature, or bug into a ready-to-paste prompt for Claude Code. Use whenever the user invokes /cc-promptgen, asks to write, draft, or improve a prompt for Claude Code, or says they want Claude Code to build, fix, or change something and need the instructions for it, even if they don't use the word "prompt". The output is the prompt itself, not the finished code.
 ---
 
-# Claude Code Prompt Writer
+# CC PromptGen: Claude Code prompt writer
 
 Turn the user's idea into one prompt they can paste into Claude Code. The deliverable is the prompt, not the thing it describes, so do not start building, even when the idea is small enough to build here.
 

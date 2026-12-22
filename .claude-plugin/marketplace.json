@@ -4,7 +4,7 @@
   "description": "Claude Code skills by JakobFPV",
   "plugins": [
     {
-      "name": "code-prompt-writer",
+      "name": "cc-promptgen",
       "source": "./",
       "description": "Turns a rough idea, feature or bug into a ready-to-paste prompt for Claude Code."
     }
