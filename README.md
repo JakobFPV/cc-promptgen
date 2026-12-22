@@ -22,7 +22,7 @@ Tell it "a little app to track when I last watered my plants" and you get a comp
 |---|---|---|
 | [`stage`](designs/stage/BLUEPRINT.md) | Frosted glass over content that lights the room | Photos, video, music, maps |
 | [`console`](designs/console/BLUEPRINT.md) | Black, monospaced, dense, fully clickable | Monitoring, logs, data, tools, terminal apps |
-| [`instrument`](designs/instrument/BLUEPRINT.md) | Dials, keys and a display, one colour per setting | Timers, calculators, trackers, widgets |
+| [`gauge`](designs/gauge/BLUEPRINT.md) | Clean retro: metal plates, lit needle meters, counters, 3D switches | Home, energy, devices, live values, timers, menu bar panels, widgets |
 
 Each folder holds the rules (`BLUEPRINT.md`), the values (`tokens.css`) and a live example with several screens (`reference.html`, open it in a browser). The prompt only names the template. Claude Code fetches the folder into your project with the GitHub command-line tool, so the prompt stays short.
 

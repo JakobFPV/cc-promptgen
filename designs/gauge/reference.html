@@ -1,0 +1,445 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gauge reference</title>
+<style>/* tokens */
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-500.woff2) format('woff2');font-weight:500}@font-face{font-family:'Barlow';src:url(fonts/Barlow-600.woff2) format('woff2');font-weight:600}@font-face{font-family:'Barlow Semi Condensed';src:url(fonts/BarlowSemiCondensed-500.woff2) format('woff2');font-weight:500}@font-face{font-family:'Barlow Semi Condensed';src:url(fonts/BarlowSemiCondensed-600.woff2) format('woff2');font-weight:600}
+.ga{
+  /* cabinet: the one colour each app picks */
+  --cab:#2E6470;
+  /* metal, by day */
+  --t:#1B1F22; --t2:#50575D;
+  --plate:linear-gradient(#E9EBED,#D6DADD); --face:linear-gradient(#FDFDFE,#F0F2F4); --flat:#DEE1E4;
+  --edge:inset 0 1px 0 #FFF,0 0 0 .5px rgba(0,0,0,.32); --drop:0 5px 14px rgba(8,22,28,.24);
+  --key:linear-gradient(#FDFDFD,#E6E9EB); --key-edge:inset 0 1px 0 #FFF,0 0 0 1px rgba(0,0,0,.2),0 3px 0 1px #A9B0B4,0 6px 5px rgba(0,0,0,.2);
+  --win:radial-gradient(105% 125% at 50% 120%,#FFDF9E,#FBF1DA 52%,#F2ECDF); --lip:rgba(255,255,255,.8); --seg:#3A4347; --limit:#CF2E17;
+  --mark:#23282C; --mark-2:#7F7C72; --slot:#C3C9CD; --bezel:#FBFCFC; --bezel-2:rgba(0,0,0,.18);
+  /* signal: orange is the live value, amber asks for attention, green is on, red is down */
+  --live:#E4501B; --amber:linear-gradient(#FFB94F,#FFA21F); --on-amber:#2B1700; --ok:#17A45C; --bad:#D7301F; --off:#A9B0B5; --warn-t:#8F3D00;
+  --drum:#1B1E20; --drum-t:#F4F1EA;
+  /* shape and grid: 3 columns on a phone or panel, 12 on a desktop, 8 px apart */
+  --r:14px; --r-key:8px; --r-lamp:5px; --gap:8px; --pad:16px;
+  /* type */
+  --num:'Barlow Semi Condensed','DIN Alternate','Arial Narrow',sans-serif; --text:'Barlow','DIN Alternate',Arial,sans-serif;
+  /* motion: a needle has weight */
+  --swing:700ms cubic-bezier(.3,1.25,.5,1); --roll:520ms cubic-bezier(.3,1.1,.4,1); --press:80ms;
+}
+.ga.night,.ga .night{
+  --cab:#12262C; --t:#EFEDE6; --t2:#A9AEAF;
+  --plate:linear-gradient(#313437,#25282A); --face:linear-gradient(#17191B,#0F1112); --flat:#26292B;
+  --edge:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 .5px #000; --drop:0 5px 14px rgba(0,0,0,.42);
+  --key:linear-gradient(#4A4E52,#383C3F); --key-edge:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.6),0 3px 0 1px #1B1D1F,0 6px 5px rgba(0,0,0,.4);
+  --win:radial-gradient(105% 125% at 50% 120%,#8A5418,#33220F 50%,#17130E); --lip:rgba(255,255,255,.10); --seg:#C9A468; --limit:#FF5A3C;
+  --mark:#F6E8C8; --mark-2:#A89467; --slot:#121415; --bezel:#0F1112; --bezel-2:rgba(255,255,255,.12);
+  --live:#FF6A33; --ok:#35D183; --bad:#FF5A47; --off:#4B5054; --warn-t:#FFB45C; --drum:#0C0D0E;
+}
+</style>
+<style>/* components */
+.ga,.ga *{box-sizing:border-box}
+.ga{position:relative;overflow:hidden;background:var(--cab);color:var(--t);font:500 15px/20px var(--text);-webkit-font-smoothing:antialiased;user-select:none;font-variant-numeric:tabular-nums}
+.ga h1,.ga h2,.ga h3,.ga p{margin:0;font:inherit}
+.ga button,.ga input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:default}
+.ga svg{display:block;flex:none}
+.ga b{font-weight:600}
+.ga .t2{color:var(--t2)}
+.ga :focus-visible{outline:3px solid #3B8CFF;outline-offset:2px}
+/* plates */
+.ga .m{position:relative;background:var(--plate);border-radius:var(--r);box-shadow:var(--edge),var(--drop);color:var(--t)}
+.ga .face{background:var(--face)}
+.ga .big{font:600 20px/24px var(--num);letter-spacing:-.1px}
+.ga .val{font:600 24px/26px var(--num)}.ga .val small{font:500 14px/16px var(--num);margin-left:2px;color:var(--t2)}
+.ga .lab{font-size:13px;line-height:16px;color:var(--t2)}
+/* lamp windows */
+.ga .lamp{width:18px;height:36px;border-radius:var(--r-lamp);flex:none;display:grid;place-items:center;color:#fff;background:var(--ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px var(--bezel),0 0 0 3px var(--bezel-2);transition:background 160ms}
+.ga .leds{display:flex;gap:4px}.ga .leds i{width:9px;height:15px;border-radius:2.500px;background:var(--ok);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:background 160ms}
+.ga .leds i.o,.ga .lamp.o{background:transparent;box-shadow:inset 0 0 0 1.500px var(--off)}.ga .leds i.w{background:#FF8A2B}
+/* keys */
+.ga .k{height:36px;padding:0 13px;border-radius:var(--r-key);background:var(--key);box-shadow:var(--key-edge);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;white-space:nowrap;transition:transform var(--press),box-shadow var(--press)}
+.ga .k:active,.ga .k[aria-checked=true]{transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(0,0,0,.24),0 0 0 1px rgba(0,0,0,.24)}
+.ga .k[aria-checked=true]{background:var(--slot)}
+.ga .k.sq{width:36px;padding:0}.ga .k.tall{height:60px;border-radius:var(--r);font:600 19px/24px var(--num)}
+.ga .k.go{background:linear-gradient(#F2683B,#E4501B);color:#1B0C05;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(90,25,0,.5),0 3px 0 1px #9C2F0C,0 6px 5px rgba(0,0,0,.24)}.ga .k.go:active{box-shadow:inset 0 2px 3px rgba(80,20,0,.45),0 0 0 1px rgba(90,25,0,.5)}
+.ga .k:disabled{background:none;box-shadow:inset 0 0 0 1px var(--off);color:var(--t2)}
+/* meters: a lit window in the plate, red limit, orange needle that throws a shadow */
+.ga .g{text-align:center}
+.ga .win{position:relative;overflow:hidden;border-radius:8px;background:var(--win);box-shadow:0 0 0 1.500px #1A1D1F,0 1px 0 2px var(--lip)}
+.ga .win::after,.ga .rnd::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 5px rgba(0,0,0,.34),inset 0 0 0 1px rgba(0,0,0,.25)}
+.ga .g svg{width:100%;overflow:hidden}
+.ga .rnd{position:relative;border-radius:50%;background:var(--win);border:7px solid transparent;background-clip:padding-box;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.ga .rnd::before{content:"";position:absolute;inset:-7px;border-radius:50%;z-index:0;padding:7px;background:conic-gradient(from 20deg,#FDFDFD,#A9B0B4 14%,#F4F5F6 27%,#7F878C 45%,#DADEE0 58%,#8F979C 72%,#FAFAFA 86%,#FDFDFD);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ga .rnd svg{position:relative}
+.ga .tk{stroke:var(--mark-2);stroke-width:1}.ga .tk.b{stroke:var(--mark);stroke-width:1.700}
+.ga .arc{fill:none;stroke:var(--mark);stroke-width:1}.ga .lim{fill:none;stroke:var(--limit);stroke-width:4}
+.ga .lim.tgt{stroke:var(--ok)}.ga .sn{fill:var(--mark);font-family:var(--num);font-weight:600;text-anchor:middle}
+.ga .hub{fill:#1A1D1F}
+.ga .sh{filter:drop-shadow(1.500px 2.500px 1px rgba(40,20,0,.32))}
+.ga .ndl{transition:transform var(--swing)}.ga .ndl path{stroke:var(--live);stroke-width:2;stroke-linecap:round}
+.ga .scrub .ndl{transition-duration:180ms;transition-timing-function:ease-out}
+.ga .g.warn{background:var(--amber);color:var(--on-amber);--win:radial-gradient(110% 120% at 50% 118%,#FFF3C4,#FFD466 48%,#FFBE3D);--mark:var(--on-amber);--mark-2:rgba(43,23,0,.6);--live:var(--on-amber);--limit:#C22A12;--t2:var(--on-amber)}
+.ga .old{background:var(--flat);--win:var(--flat);--live:var(--mark-2);--limit:var(--mark-2);--mark:var(--mark-2);--t:var(--t2);color:var(--t2)}.ga .old .hub{fill:var(--mark-2)}
+/* segment chart: blocks like an old spectrum display, the live column in orange */
+.ga .seg path{stroke:var(--seg);stroke-width:18;stroke-dasharray:5 2;fill:none}.ga .seg .gh{stroke:var(--mark-2);opacity:.16}.ga .seg .on{stroke:var(--live)}
+/* counters: drums that roll */
+.ga .cnt{display:inline-flex;gap:2px;padding:3px;border-radius:7px;background:#000;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.55)}
+.ga.night .cnt,.ga .night .cnt{box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.12)}
+.ga .cnt span{position:relative;display:block;width:24px;height:36px;overflow:hidden;border-radius:4px;background:var(--drum);color:var(--drum-t);font:600 27px/36px var(--num);text-align:center}
+.ga .cnt span::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 72%,rgba(0,0,0,.55))}
+.ga .cnt span i{display:block;font-style:normal;white-space:pre-line;transform:translateY(calc(var(--n)*-36px));transition:transform var(--roll)}
+.ga .cnt span.f{background:#E4501B;color:#1B0C05}
+/* tuner: a scale with one pointer */
+.ga .tun{position:relative;overflow:hidden;background:var(--win);border-radius:8px;box-shadow:0 0 0 1.500px #1A1D1F,0 1px 0 2px var(--lip),inset 0 3px 5px rgba(0,0,0,.26);touch-action:none}
+.ga .tun>input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.ga .tun:has(input:focus-visible){outline:3px solid #3B8CFF;outline-offset:2px}
+.ga .ptr{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--live);pointer-events:none}.ga .ptr::before{content:"";position:absolute;left:-5px;top:0;border:6px solid transparent;border-top:7px solid var(--live);border-bottom:0}
+.ga .reel{position:absolute;left:50%;top:0;bottom:0;display:flex;transition:transform 260ms cubic-bezier(.3,1.2,.5,1)}.ga .reel.drag{transition:none}
+.ga .reel span{width:60px;margin-left:-30px;margin-right:30px;text-align:center;font:600 19px/24px var(--num);padding-top:17px;color:var(--t2);flex:none;position:relative}.ga .reel span::before{content:"";position:absolute;left:29px;bottom:0;width:2px;height:11px;background:var(--mark)}.ga .reel span::after{content:"";position:absolute;left:39px;bottom:0;width:41px;height:7px;background:repeating-linear-gradient(90deg,var(--mark-2) 0 1.500px,transparent 1.500px 20px)}
+.ga .reel span:last-child::after{display:none}.ga .reel .on{color:var(--t)}
+.ga [data-reel] .ptr{height:7px;background:none}.ga [data-reel] .ptr::after{content:"";position:absolute;left:-1px;top:29px;width:4px;height:15px;border-radius:2px;background:var(--live)}
+/* rocker: an illuminated cap that really tilts. Top pressed is on */
+.ga .rk{position:relative;display:block;flex:none;width:46px;height:72px;padding:8px 5px;border-radius:9px;background:linear-gradient(#0A0B0C,#1E2123);box-shadow:0 0 0 1.500px var(--bezel),0 0 0 2.500px var(--bezel-2),0 2px 3px 2px rgba(0,0,0,.16);perspective:150px}
+.ga .rk input{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;z-index:2}
+.ga .rk:has(:focus-visible){outline:3px solid #3B8CFF;outline-offset:4px}
+.ga .cap{position:relative;display:block;height:100%;border-radius:5px;transform:rotateX(-17deg);transform-origin:50% 50%;transition:transform 150ms cubic-bezier(.3,1.7,.5,1),box-shadow 120ms;--c1:#6A7075;--c2:#4A5055;--c3:#3A3F43;--c4:#24282B;--mk:#AEB5B9;box-shadow:0 -5px 0 #7C8388,0 -6px 7px rgba(0,0,0,.7)}
+.ga .cap i{position:absolute;left:0;right:0;height:50%}
+.ga .cap .u{top:0;border-radius:5px 5px 0 0;background:linear-gradient(var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.ga .cap .d{bottom:0;border-radius:0 0 5px 5px;background:linear-gradient(var(--c3),var(--c4));box-shadow:inset 0 1px 0 rgba(0,0,0,.35)}
+.ga .cap .u::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:12px;margin-left:-1.500px;border-radius:1.500px;background:var(--mk)}
+.ga .cap .d::after{content:"";position:absolute;left:50%;bottom:8px;width:11px;height:11px;margin-left:-5.500px;border-radius:50%;box-shadow:inset 0 0 0 2.500px var(--mk)}
+.ga .rk input:checked+.cap{transform:rotateX(17deg);--c1:#0E8F4C;--c2:#17B467;--c3:#3FDC8D;--c4:#20BD70;--mk:#E9FFF3;box-shadow:0 5px 0 #0B6E3A,0 7px 7px rgba(0,0,0,.7),0 0 14px rgba(53,209,131,.35)}
+.ga .rk input:checked+.cap .d::after{box-shadow:inset 0 0 0 2.500px rgba(0,60,30,.55)}
+.ga .rk input:active:not(:disabled)+.cap{transform:rotateX(5deg) scale(.985);transition-duration:50ms}.ga .rk input:not(:checked):active:not(:disabled)+.cap{transform:rotateX(-5deg) scale(.985)}
+.ga .rk:has(:disabled){opacity:.45}
+.ga .rk.s{width:40px;height:56px;padding:6px 5px}.ga .rk.s .u::after{top:6px;height:9px}.ga .rk.s .d::after{bottom:6px;width:9px;height:9px;margin-left:-4.500px}
+.ga .fld{height:44px;border-radius:9px;background:var(--face);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 2px 3px rgba(0,0,0,.12);display:flex;align-items:center;gap:9px;padding:0 12px}.ga .fld input{flex:1;min-width:0;height:44px;outline:none;font-size:16px}.ga .fld input::placeholder{color:var(--t2);opacity:1}.ga .fld:focus-within{outline:3px solid #3B8CFF}
+.ga [hidden]{display:none!important}
+@media (prefers-contrast:more){.ga{--t2:var(--t);--mark-2:var(--mark)}}
+@media (prefers-reduced-motion:reduce){.ga *{transition-duration:1ms!important;animation:none!important}}
+</style>
+<style>/* this page only */body{margin:0;padding:40px;background:#5D6166;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;font:15px system-ui}body>section>h2{font:600 15px system-ui;color:#fff;margin:0 0 12px}.frame{overflow:hidden}</style></head><body>
+<section id="desktop"><h2>Desktop: gauges, counters, switches</h2><div class="frame" style="width:1200px;height:744px">
+<!-- screen: desktop -->
+<div class="ga" data-screen="house" style="width:1200px;height:744px">
+<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="1200" cy="744" r="900" fill-opacity="0.055"/><circle cx="1200" cy="744" r="640" fill-opacity="0.055"/><circle cx="1200" cy="744" r="380" fill-opacity="0.055"/></g></svg>
+<div style="position:absolute;inset:24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:68px 178px 150px 136px 132px;gap:8px">
+<header class="m" style="grid-column:span 12;display:flex;align-items:center;gap:14px;padding:0 16px 0 18px"><div class="lamp" data-lamp></div><div style="flex:1"><h1 class="big" data-head>Running on the roof</h1><p class="t2" data-sub>1.9 kW spare, going into the battery</p></div><div role="radiogroup" aria-label="Range" style="display:flex;gap:8px"><button class="k" role="radio" aria-checked="true">Today</button><button class="k" role="radio" aria-checked="false">Week</button><button class="k" role="radio" aria-checked="false">Month</button></div><button class="k sq" aria-label="Settings"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 4.500h6M12 4.500h2M2 11.500h2M8 11.500h6"/><circle cx="10" cy="4.500" r="1.900"/><circle cx="6" cy="11.500" r="1.900"/></svg></button></header>
+<section class="m g" data-hero style="grid-column:span 4;grid-row:span 2;display:grid;place-items:center"><div class="rnd" style="width:296px;height:296px"><svg data-g="load" data-min="0" data-max="12" data-sweep="135" viewBox="0 0 200 200" style="width:100%;height:100%" role="img" aria-label="Load now"><path class="arc" d="M34.95 165.05A92 92 0 1 1 191.95 102.89"/><path class="lim" style="stroke-width:6" d="M190.96 102.86A91 91 0 0 1 164.35 164.35"/><path class="tk b" d="M39.19 160.81L47.67 152.33"/><text class="sn" x="56.16" y="148.44" font-size="13">0</text><path class="tk" d="M30.42 150.55L35.28 147.02"/><path class="tk" d="M23.37 139.04L28.72 136.32"/><path class="tk" d="M18.21 126.58L23.92 124.72"/><path class="tk" d="M15.06 113.45L20.98 112.51"/><path class="tk b" d="M14.00 100.00L26.00 100.00"/><text class="sn" x="38.00" y="104.60" font-size="13">2</text><path class="tk" d="M15.06 86.55L20.98 87.49"/><path class="tk" d="M18.21 73.42L23.92 75.28"/><path class="tk" d="M23.37 60.96L28.72 63.68"/><path class="tk" d="M30.42 49.45L35.28 52.98"/><path class="tk b" d="M39.19 39.19L47.67 47.67"/><text class="sn" x="56.16" y="60.76" font-size="13">4</text><path class="tk" d="M49.45 30.42L52.98 35.28"/><path class="tk" d="M60.96 23.37L63.68 28.72"/><path class="tk" d="M73.42 18.21L75.28 23.92"/><path class="tk" d="M86.55 15.06L87.49 20.98"/><path class="tk b" d="M100.00 14.00L100.00 26.00"/><text class="sn" x="100.00" y="42.60" font-size="13">6</text><path class="tk" d="M113.45 15.06L112.51 20.98"/><path class="tk" d="M126.58 18.21L124.72 23.92"/><path class="tk" d="M139.04 23.37L136.32 28.72"/><path class="tk" d="M150.55 30.42L147.02 35.28"/><path class="tk b" d="M160.81 39.19L152.33 47.67"/><text class="sn" x="143.84" y="60.76" font-size="13">8</text><path class="tk" d="M169.58 49.45L164.72 52.98"/><path class="tk" d="M176.63 60.96L171.28 63.68"/><path class="tk" d="M181.79 73.42L176.08 75.28"/><path class="tk" d="M184.94 86.55L179.02 87.49"/><path class="tk b" d="M186.00 100.00L174.00 100.00"/><text class="sn" x="162.00" y="104.60" font-size="13">10</text><path class="tk" d="M184.94 113.45L179.02 112.51"/><path class="tk" d="M181.79 126.58L176.08 124.72"/><path class="tk" d="M176.63 139.04L171.28 136.32"/><path class="tk" d="M169.58 150.55L164.72 147.02"/><path class="tk b" d="M160.81 160.81L152.33 152.33"/><text class="sn" x="143.84" y="148.44" font-size="13">12</text><g class="sh"><g class="ndl" style="transform-origin:100px 100px;transform:rotate(-40.5deg)"><path style="stroke-width:3.400" d="M100 122V22"/></g></g><circle class="hub" cx="100" cy="100" r="12"/><circle cx="100" cy="98.500" r="7.500" fill="#fff" fill-opacity=".10"/></svg></div><div style="position:absolute;left:0;right:0;bottom:32px"><p class="val" style="font-size:36px;line-height:36px"><span data-load>4.2</span><small style="font-size:17px">kW</small></p><p class="lab">Load now</p></div></section>
+<div style="grid-column:span 2;display:grid"><div class="m g " data-g="sun" data-min="0" data-max="8" data-sweep="38" data-lim="1.01" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 -1 96 61" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><text class="sn" x="9.82" y="20.16" font-size="7.2">0</text><text class="sn" x="48.00" y="8.00" font-size="7.2">4</text><text class="sn" x="86.18" y="20.16" font-size="7.2">8</text><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(19.9deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>6.1</span><small>kW</small></p><p class="lab">Solar</p></div></div><div style="grid-column:span 2;display:grid"><div class="m g " data-g="bat" data-min="0" data-max="100" data-sweep="38" data-lim="1.01" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 -1 96 61" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><text class="sn" x="9.82" y="20.16" font-size="7.2">0</text><text class="sn" x="48.00" y="8.00" font-size="7.2">50</text><text class="sn" x="86.18" y="20.16" font-size="7.2">100</text><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(16.7deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>72</span><small>%</small></p><p class="lab">Battery</p></div></div><div style="grid-column:span 2;display:grid"><div class="m g " data-g="grid" data-min="-8" data-max="8" data-sweep="38" data-lim="1.01" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 -1 96 61" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><text class="sn" x="9.82" y="20.16" font-size="7.2">−8</text><text class="sn" x="48.00" y="8.00" font-size="7.2">0</text><text class="sn" x="86.18" y="20.16" font-size="7.2">8</text><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(0.0deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>0.0</span><small>kW</small></p><p class="lab">From grid</p></div></div><div style="grid-column:span 2;display:grid"><div class="m g " data-g="water" data-min="20" data-max="80" data-sweep="38" data-lim="0.88" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 -1 96 61" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M76.50 22.34A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><text class="sn" x="9.82" y="20.16" font-size="7.2">20</text><text class="sn" x="48.00" y="8.00" font-size="7.2">50</text><text class="sn" x="86.18" y="20.16" font-size="7.2">80</text><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(5.1deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>54</span><small>°C</small></p><p class="lab">Hot water</p></div></div>
+<section class="m" style="grid-column:span 4;padding:18px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2><b>Made today</b></h2><p class="lab">kWh from the roof</p></div><div class="cnt" data-c="made" role="img" aria-label="Made today 0284"><span class=""><i style="--n:0">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:2">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:8">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class="f"><i style="--n:4">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div></div><div style="display:flex;justify-content:space-between;align-items:center"><div><h2><b>Used today</b></h2><p class="lab">kWh in the house</p></div><div class="cnt" data-c="used" role="img" aria-label="Used today 0163"><span class=""><i style="--n:0">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:1">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:6">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class="f"><i style="--n:3">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div></div></section>
+<section class="m" style="grid-column:span 4;padding:18px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center"><h2><b>11 of 12 circuits on</b></h2><div class="leds"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="o"></i></div></div><div style="display:flex;justify-content:space-between"><span>Last power cut</span><span class="t2">30 Nov, 14 min</span></div><div style="display:flex;justify-content:space-between"><span>Next cheap hour</span><span class="t2">02:00, 19 ct</span></div><div style="display:flex;justify-content:space-between"><span>Saved this month</span><span class="t2">41.80 €</span></div></section>
+<section class="m" style="grid-column:span 12;padding:12px 16px 14px"><div class="tun" data-day style="height:110px"><svg viewBox="0 0 1136 110" style="width:100%;height:110px" aria-hidden="true"><g class="seg"><path class="gh" d="M27.5 74V13M50.5 74V13M73.5 74V13M96.5 74V13M119.5 74V13M142.5 74V13M165.5 74V13M188.5 74V13M211.5 74V13M234.5 74V13M257.5 74V13M280.5 74V13M303.5 74V13M326.5 74V13M349.5 74V13M372.5 74V13M395.5 74V13M418.5 74V13M441.5 74V13M464.5 74V13M487.5 74V13M510.5 74V13M533.5 74V13M556.5 74V13M579.5 74V13M602.5 74V13M625.5 74V13M648.5 74V13M671.5 74V13M694.5 74V13M717.5 74V13M740.5 74V13M763.5 74V13M786.5 74V13M809.5 74V13M832.5 74V13M855.5 74V13M878.5 74V13M901.5 74V13M924.5 74V13M947.5 74V13M970.5 74V13M993.5 74V13M1016.5 74V13M1039.5 74V13M1062.5 74V13M1085.5 74V13M1108.5 74V13"/><path data-col="13" d="M326.5 74V69"/><path data-col="14" d="M349.5 74V62"/><path data-col="15" d="M372.5 74V55"/><path data-col="16" d="M395.5 74V48"/><path data-col="17" d="M418.5 74V41"/><path data-col="18" d="M441.5 74V34"/><path data-col="19" d="M464.5 74V27"/><path data-col="20" d="M487.5 74V27"/><path data-col="21" d="M510.5 74V20"/><path data-col="22" d="M533.5 74V13"/><path data-col="23" d="M556.5 74V13"/><path data-col="24" d="M579.5 74V13"/><path data-col="25" d="M602.5 74V13"/><path data-col="26" d="M625.5 74V34"/><path data-col="27" d="M648.5 74V34"/><path data-col="28" d="M671.5 74V27"/><path data-col="29" d="M694.5 74V27"/><path data-col="30" d="M717.5 74V34"/><path data-col="31" d="M740.5 74V41"/><path data-col="32" d="M763.5 74V48"/><path data-col="33" d="M786.5 74V55"/><path data-col="34" d="M809.5 74V62"/><path data-col="35" d="M832.5 74V69"/><path data-col="36" d="M855.5 74V69"/></g><path class="tk b" d="M16 74V86"/><text class="sn" x="16" y="101" font-size="14">00</text><path class="tk" d="M62 74V81"/><path class="tk" d="M108 74V81"/><path class="tk b" d="M154 74V86"/><text class="sn" x="154" y="101" font-size="14">03</text><path class="tk" d="M200 74V81"/><path class="tk" d="M246 74V81"/><path class="tk b" d="M292 74V86"/><text class="sn" x="292" y="101" font-size="14">06</text><path class="tk" d="M338 74V81"/><path class="tk" d="M384 74V81"/><path class="tk b" d="M430 74V86"/><text class="sn" x="430" y="101" font-size="14">09</text><path class="tk" d="M476 74V81"/><path class="tk" d="M522 74V81"/><path class="tk b" d="M568 74V86"/><text class="sn" x="568" y="101" font-size="14">12</text><path class="tk" d="M614 74V81"/><path class="tk" d="M660 74V81"/><path class="tk b" d="M706 74V86"/><text class="sn" x="706" y="101" font-size="14">15</text><path class="tk" d="M752 74V81"/><path class="tk" d="M798 74V81"/><path class="tk b" d="M844 74V86"/><text class="sn" x="844" y="101" font-size="14">18</text><path class="tk" d="M890 74V81"/><path class="tk" d="M936 74V81"/><path class="tk b" d="M982 74V86"/><text class="sn" x="982" y="101" font-size="14">21</text><path class="tk" d="M1028 74V81"/><path class="tk" d="M1074 74V81"/><path class="tk b" d="M1120 74V86"/><text class="sn" x="1120" y="101" font-size="14">24</text></svg><i class="ptr" style="left:52.02%"></i><span data-clock class="val" style="position:absolute;top:8px;left:12px;font-size:20px">12:30</span><input type="range" min="0" max="96" data-v="50" aria-label="Time of day"></div></section>
+<div style="grid-column:span 12;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><label class="m" style="padding:0 20px 0 18px;display:flex;align-items:center;justify-content:space-between"><span><b style="display:block;margin-bottom:6px">Heat pump</b><span class="val">2.1<small>kW</small></span></span><span class="rk"><input type="checkbox" role="switch" aria-label="Heat pump" data-on data-kw="2.1"><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m" style="padding:0 20px 0 18px;display:flex;align-items:center;justify-content:space-between"><span><b style="display:block;margin-bottom:6px">Dishwasher</b><span class="val">1.8<small>kW</small></span></span><span class="rk"><input type="checkbox" role="switch" aria-label="Dishwasher" data-on data-kw="1.8"><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m" style="padding:0 20px 0 18px;display:flex;align-items:center;justify-content:space-between"><span><b style="display:block;margin-bottom:6px">Dryer</b><span class="val">2.4<small>kW</small></span></span><span class="rk"><input type="checkbox" role="switch" aria-label="Dryer"  data-kw="2.4"><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m" style="padding:0 20px 0 18px;display:flex;align-items:center;justify-content:space-between"><span><b style="display:block;margin-bottom:6px">Car charger</b><span class="val">7.4<small>kW</small></span></span><span class="rk"><input type="checkbox" role="switch" aria-label="Car charger"  data-kw="7.4"><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m" style="padding:0 20px 0 18px;display:flex;align-items:center;justify-content:space-between"><span><b style="display:block;margin-bottom:6px">Lights</b><span class="val">0.3<small>kW</small></span></span><span class="rk"><input type="checkbox" role="switch" aria-label="Lights" data-on data-kw="0.3"><span class="cap"><i class="u"></i><i class="d"></i></span></span></label></div>
+</div></div>
+</div></section><section id="panel"><h2>Menu bar panel, day and night</h2><div class="frame" style="width:860px;height:640px">
+<!-- screen: panel -->
+<div class="ga" data-screen="panels" style="width:860px;height:640px"><div class="" data-panel style="position:absolute;inset:0 50% 0 0;background:var(--cab)"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="0" cy="640" r="560" fill-opacity="0.055"/><circle cx="0" cy="640" r="400" fill-opacity="0.055"/><circle cx="0" cy="640" r="240" fill-opacity="0.055"/></g></svg><div style="position:absolute;left:51px;top:34px;width:328px;display:flex;flex-direction:column;gap:8px">
+<header class="m" style="display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px"><div class="lamp" data-plamp></div><div style="flex:1"><p class="big" data-pt>3 h 12 min left</p><p class="t2" data-ps>Lamp bracket, PETG</p></div><button class="k" data-pause>Pause</button></header>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div class="m g " data-g="noz" data-min="0" data-max="300" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(22.3deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>238</span><small>°C</small></p><p class="lab">Nozzle</p></div><div class="m g " data-g="bed" data-min="0" data-max="120" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(12.7deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>80</span><small>°C</small></p><p class="lab">Bed</p></div><div class="m g " data-g="box" data-min="20" data-max="60" data-sweep="38" data-lim="0.85" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M74.42 21.24A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(1.9deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>41</span><small>°C</small></p><p class="lab">Chamber</p></div></div>
+<section class="m" style="padding:13px 16px 15px"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>Layer 148</b><span class="t2">of 312</span></div><div class="tun" style="height:34px"><svg viewBox="0 0 296 34" style="width:100%;height:34px" aria-hidden="true"><path class="tk b" d="M8 34V20"/><path class="tk" d="M15 34V26"/><path class="tk" d="M22 34V26"/><path class="tk" d="M29 34V26"/><path class="tk" d="M36 34V26"/><path class="tk" d="M43 34V26"/><path class="tk" d="M50 34V26"/><path class="tk" d="M57 34V26"/><path class="tk" d="M64 34V26"/><path class="tk" d="M71 34V26"/><path class="tk b" d="M78 34V20"/><path class="tk" d="M85 34V26"/><path class="tk" d="M92 34V26"/><path class="tk" d="M99 34V26"/><path class="tk" d="M106 34V26"/><path class="tk" d="M113 34V26"/><path class="tk" d="M120 34V26"/><path class="tk" d="M127 34V26"/><path class="tk" d="M134 34V26"/><path class="tk" d="M141 34V26"/><path class="tk b" d="M148 34V20"/><path class="tk" d="M155 34V26"/><path class="tk" d="M162 34V26"/><path class="tk" d="M169 34V26"/><path class="tk" d="M176 34V26"/><path class="tk" d="M183 34V26"/><path class="tk" d="M190 34V26"/><path class="tk" d="M197 34V26"/><path class="tk" d="M204 34V26"/><path class="tk" d="M211 34V26"/><path class="tk b" d="M218 34V20"/><path class="tk" d="M225 34V26"/><path class="tk" d="M232 34V26"/><path class="tk" d="M239 34V26"/><path class="tk" d="M246 34V26"/><path class="tk" d="M253 34V26"/><path class="tk" d="M260 34V26"/><path class="tk" d="M267 34V26"/><path class="tk" d="M274 34V26"/><path class="tk" d="M281 34V26"/><path class="tk b" d="M288 34V20"/></svg><i class="ptr" style="left:48%"></i></div></section>
+<section class="m" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between"><div><b>Filament left</b><p class="lab">grams on spool 2</p></div><div class="cnt" data-c="fil" role="img" aria-label="Filament left 0412"><span class=""><i style="--n:0">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:4">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:1">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:2">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div></section>
+<section class="m" style="padding:13px 16px;display:flex;align-items:center;justify-content:space-between"><b>3 of 4 spools loaded</b><div class="leds"><i class=""></i><i class=""></i><i class=""></i><i class="o"></i></div></section>
+<section class="m" style="padding:12px 16px 14px;display:grid;gap:4px"><div style="display:flex;justify-content:space-between"><b>Last prints</b><span class="t2">This week</span></div><div style="display:flex;justify-content:space-between"><span>Cable clips</span><span class="t2">42 min</span></div><div style="display:flex;justify-content:space-between"><span>Film dryer hook</span><span class="t2">2 h 05</span></div></section>
+</div></div><div class="night" data-panel style="position:absolute;inset:0 0 0 50%;background:var(--cab)"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="430" cy="640" r="560" fill-opacity="0.039"/><circle cx="430" cy="640" r="400" fill-opacity="0.039"/><circle cx="430" cy="640" r="240" fill-opacity="0.039"/></g></svg><div style="position:absolute;left:51px;top:34px;width:328px;display:flex;flex-direction:column;gap:8px">
+<header class="m" style="display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px"><div class="lamp" data-plamp></div><div style="flex:1"><p class="big" data-pt>3 h 12 min left</p><p class="t2" data-ps>Lamp bracket, PETG</p></div><button class="k" data-pause>Pause</button></header>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div class="m g " data-g="noz" data-min="0" data-max="300" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(22.3deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>238</span><small>°C</small></p><p class="lab">Nozzle</p></div><div class="m g " data-g="bed" data-min="0" data-max="120" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(12.7deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>80</span><small>°C</small></p><p class="lab">Bed</p></div><div class="m g warn" data-g="box" data-min="20" data-max="60" data-sweep="38" data-lim="0.85" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M74.42 21.24A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(34.2deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>58</span><small>°C</small></p><p class="lab">Chamber</p></div></div>
+<section class="m" style="padding:13px 16px 15px"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>Layer 148</b><span class="t2">of 312</span></div><div class="tun" style="height:34px"><svg viewBox="0 0 296 34" style="width:100%;height:34px" aria-hidden="true"><path class="tk b" d="M8 34V20"/><path class="tk" d="M15 34V26"/><path class="tk" d="M22 34V26"/><path class="tk" d="M29 34V26"/><path class="tk" d="M36 34V26"/><path class="tk" d="M43 34V26"/><path class="tk" d="M50 34V26"/><path class="tk" d="M57 34V26"/><path class="tk" d="M64 34V26"/><path class="tk" d="M71 34V26"/><path class="tk b" d="M78 34V20"/><path class="tk" d="M85 34V26"/><path class="tk" d="M92 34V26"/><path class="tk" d="M99 34V26"/><path class="tk" d="M106 34V26"/><path class="tk" d="M113 34V26"/><path class="tk" d="M120 34V26"/><path class="tk" d="M127 34V26"/><path class="tk" d="M134 34V26"/><path class="tk" d="M141 34V26"/><path class="tk b" d="M148 34V20"/><path class="tk" d="M155 34V26"/><path class="tk" d="M162 34V26"/><path class="tk" d="M169 34V26"/><path class="tk" d="M176 34V26"/><path class="tk" d="M183 34V26"/><path class="tk" d="M190 34V26"/><path class="tk" d="M197 34V26"/><path class="tk" d="M204 34V26"/><path class="tk" d="M211 34V26"/><path class="tk b" d="M218 34V20"/><path class="tk" d="M225 34V26"/><path class="tk" d="M232 34V26"/><path class="tk" d="M239 34V26"/><path class="tk" d="M246 34V26"/><path class="tk" d="M253 34V26"/><path class="tk" d="M260 34V26"/><path class="tk" d="M267 34V26"/><path class="tk" d="M274 34V26"/><path class="tk" d="M281 34V26"/><path class="tk b" d="M288 34V20"/></svg><i class="ptr" style="left:48%"></i></div></section>
+<section class="m" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between"><div><b>Filament left</b><p class="lab">grams on spool 2</p></div><div class="cnt" data-c="fil" role="img" aria-label="Filament left 0412"><span class=""><i style="--n:0">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:4">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:1">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:2">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div></section>
+<section class="m" style="padding:13px 16px;display:flex;align-items:center;justify-content:space-between"><b>3 of 4 spools loaded</b><div class="leds"><i class=""></i><i class=""></i><i class=""></i><i class="o"></i></div></section>
+<section class="m" style="padding:12px 16px 14px;display:grid;gap:4px"><div style="display:flex;justify-content:space-between"><b>Chamber is getting hot</b><span class="t2">since 20:31</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px"><span class="t2">Open the lid or slow down.</span><button class="k">Slow down</button></div></section>
+</div></div></div>
+</div></section><section id="phone"><h2>iPhone: light meter</h2><div class="frame" style="width:390px;height:844px">
+<!-- screen: phone -->
+<div class="ga" data-screen="meter" style="--cab:#8C3B26;width:390px;height:844px">
+<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="390" cy="844" r="620" fill-opacity="0.055"/><circle cx="390" cy="844" r="440" fill-opacity="0.055"/><circle cx="390" cy="844" r="260" fill-opacity="0.055"/></g></svg>
+<header class="m" style="position:absolute;left:14px;right:14px;top:58px;height:66px;display:flex;align-items:center;gap:12px;padding:0 14px 0 18px"><div class="lamp"></div><div style="flex:1"><h1 class="big">Nordlicht 400</h1><p class="t2">Overcast, EV 12</p></div><button class="k" data-iso>ISO 400</button></header>
+<section class="m g" data-mg style="position:absolute;left:14px;right:14px;top:132px;height:298px;padding:10px"><div class="win"><svg viewBox="10 14 342 188" style="width:342px;height:188px" role="img" aria-label="Exposure meter"><path class="arc" d="M57.96 108.96A174 174 0 0 1 304.04 108.96"/><path class="lim tgt" style="stroke-width:7" d="M165.92 59.66A173 173 0 0 1 196.08 59.66"/><path class="tk b" d="M65.03 116.03L77.76 128.76"/><text class="sn" x="45.24" y="102.24" font-size="19">−3</text><path class="tk" d="M71.26 110.12L77.28 116.81"/><path class="tk" d="M77.79 104.55L83.46 111.54"/><path class="tk" d="M84.60 99.32L89.89 106.60"/><path class="tk" d="M91.68 94.46L96.58 102.01"/><path class="tk b" d="M99.00 89.97L108.00 105.56"/><text class="sn" x="85.00" y="71.72" font-size="19">−2</text><path class="tk" d="M106.55 85.87L110.63 93.89"/><path class="tk" d="M114.30 82.18L117.96 90.40"/><path class="tk" d="M122.23 78.89L125.45 87.30"/><path class="tk" d="M130.32 76.03L133.10 84.59"/><path class="tk b" d="M138.55 73.59L143.21 90.97"/><text class="sn" x="131.31" y="52.54" font-size="19">−1</text><path class="tk" d="M146.90 71.58L148.77 80.39"/><path class="tk" d="M155.34 70.02L156.75 78.91"/><path class="tk" d="M163.86 68.90L164.80 77.85"/><path class="tk" d="M172.42 68.22L172.89 77.21"/><path class="tk b" d="M181.00 68.00L181.00 86.00"/><text class="sn" x="181.00" y="46.0" font-size="19">0</text><path class="tk" d="M189.58 68.22L189.11 77.21"/><path class="tk" d="M198.14 68.90L197.20 77.85"/><path class="tk" d="M206.66 70.02L205.25 78.91"/><path class="tk" d="M215.10 71.58L213.23 80.39"/><path class="tk b" d="M223.45 73.59L218.79 90.97"/><text class="sn" x="230.69" y="52.54" font-size="19">+1</text><path class="tk" d="M231.68 76.03L228.90 84.59"/><path class="tk" d="M239.77 78.89L236.55 87.30"/><path class="tk" d="M247.70 82.18L244.04 90.40"/><path class="tk" d="M255.45 85.87L251.37 93.89"/><path class="tk b" d="M263.00 89.97L254.00 105.56"/><text class="sn" x="277.00" y="71.72" font-size="19">+2</text><path class="tk" d="M270.32 94.46L265.42 102.01"/><path class="tk" d="M277.40 99.32L272.11 106.60"/><path class="tk" d="M284.21 104.55L278.54 111.54"/><path class="tk" d="M290.74 110.12L284.72 116.81"/><path class="tk b" d="M296.97 116.03L284.24 128.76"/><text class="sn" x="316.76" y="102.24" font-size="19">+3</text><g class="sh"><g class="ndl" data-mn style="transform-origin:181px 232px;transform:rotate(0deg)"><path style="stroke-width:3.400" d="M181 232V62"/></g></g><circle class="hub" cx="181" cy="232" r="52"/></svg></div><div style="position:absolute;left:0;right:0;bottom:14px"><p class="val" style="font-size:40px;line-height:40px" data-dev>0</p><p class="t2" data-say style="margin-top:4px">Spot on</p></div></section>
+<section class="m" style="position:absolute;left:14px;right:14px;height:92px;padding:9px 14px 12px;top:438px"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><b>Aperture</b><span class="t2" data-hint="av"></span></div><div class="tun" data-reel="av" data-i="5" style="height:44px"><div class="reel" style="transform:translateX(-300px)"><span style="padding-top:7px">1.4</span><span style="padding-top:7px">2</span><span style="padding-top:7px">2.8</span><span style="padding-top:7px">4</span><span style="padding-top:7px">5.6</span><span style="padding-top:7px">8</span><span style="padding-top:7px">11</span><span style="padding-top:7px">16</span><span style="padding-top:7px">22</span></div><i class="ptr" style="left:50%"></i><input type="range" min="0" max="8" aria-label="Aperture"></div></section>
+<section class="m" style="position:absolute;left:14px;right:14px;height:92px;padding:9px 14px 12px;top:538px"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><b>Shutter</b><span class="t2" data-hint="tv"></span></div><div class="tun" data-reel="tv" data-i="7" style="height:44px"><div class="reel" style="transform:translateX(-420px)"><span style="padding-top:7px">1 s</span><span style="padding-top:7px">1/2</span><span style="padding-top:7px">1/4</span><span style="padding-top:7px">1/8</span><span style="padding-top:7px">1/15</span><span style="padding-top:7px">1/30</span><span style="padding-top:7px">1/60</span><span style="padding-top:7px">1/125</span><span style="padding-top:7px">1/250</span><span style="padding-top:7px">1/500</span><span style="padding-top:7px">1/1000</span></div><i class="ptr" style="left:50%"></i><input type="range" min="0" max="10" aria-label="Shutter"></div></section>
+<section class="m" style="position:absolute;left:14px;right:14px;top:638px;height:92px;padding:0 16px;display:flex;align-items:center;justify-content:space-between"><div><b>Frame</b><p class="t2" data-left style="margin-bottom:8px">22 left on this roll</p><div data-fr><div class="leds"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div></div><div class="cnt" data-c="frame" role="img" aria-label="Frame 14"><span class=""><i style="--n:1">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:4">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div></section>
+<div style="position:absolute;left:14px;right:14px;bottom:36px;display:flex;gap:8px"><button class="k tall" data-match style="flex:1">Match needle</button><button class="k tall go" data-log style="flex:1">Log frame</button></div></div>
+</div></section><section id="night"><h2>iPhone at night: list, switches, offline</h2><div class="frame" style="width:390px;height:844px">
+<!-- screen: night -->
+<div class="ga night" data-screen="list" style="width:390px;height:844px">
+<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="0" cy="844" r="640" fill-opacity="0.039"/><circle cx="0" cy="844" r="460" fill-opacity="0.039"/><circle cx="0" cy="844" r="270" fill-opacity="0.039"/></g></svg>
+<header class="m" style="position:absolute;left:14px;right:14px;top:58px;height:66px;display:flex;align-items:center;gap:12px;padding:0 14px 0 18px"><div class="lamp"></div><div style="flex:1"><h1 class="big">Devices</h1><p class="t2" data-sum>2 on, using 3.9 kW</p></div><button class="k sq" aria-label="Add device"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></header>
+<div class="m" style="position:absolute;left:14px;right:14px;top:132px;padding:12px;display:flex;flex-direction:column;gap:10px"><label class="fld"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input data-q placeholder="Find a device" aria-label="Find a device" autocomplete="off"></label><div role="radiogroup" aria-label="Show" style="display:flex;gap:8px"><button class="k" role="radio" data-kind="all" aria-checked="true" style="flex:1;height:44px">All</button><button class="k" role="radio" data-kind="on" aria-checked="false" style="flex:1;height:44px">On</button><button class="k" role="radio" data-kind="off" aria-checked="false" style="flex:1;height:44px">Off</button></div></div>
+<div style="position:absolute;left:14px;right:14px;top:262px;display:flex;flex-direction:column;gap:8px"><label class="m dv " data-s="on" data-kw="2.1" style="height:72px;display:flex;align-items:center;gap:12px;padding:0 16px"><span class="leds"><i class=""></i></span><span style="flex:1"><b style="display:block;font-size:17px">Heat pump</b><span class="t2">2.1 kW, living room 21 °C</span></span><span class="rk s"><input type="checkbox" role="switch" aria-label="Heat pump" data-on ><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m dv " data-s="on" data-kw="1.8" style="height:72px;display:flex;align-items:center;gap:12px;padding:0 16px"><span class="leds"><i class=""></i></span><span style="flex:1"><b style="display:block;font-size:17px">Dishwasher</b><span class="t2">1.8 kW, done at 22:10</span></span><span class="rk s"><input type="checkbox" role="switch" aria-label="Dishwasher" data-on ><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m dv " data-s="off" data-kw="2.4" style="height:72px;display:flex;align-items:center;gap:12px;padding:0 16px"><span class="leds"><i class="o"></i></span><span style="flex:1"><b style="display:block;font-size:17px">Dryer</b><span class="t2">Off since yesterday</span></span><span class="rk s"><input type="checkbox" role="switch" aria-label="Dryer"  ><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m dv " data-s="off" data-kw="7.4" style="height:72px;display:flex;align-items:center;gap:12px;padding:0 16px"><span class="leds"><i class="o"></i></span><span style="flex:1"><b style="display:block;font-size:17px">Car charger</b><span class="t2">Waiting for the cheap hour</span></span><span class="rk s"><input type="checkbox" role="switch" aria-label="Car charger"  ><span class="cap"><i class="u"></i><i class="d"></i></span></span></label><label class="m dv old" data-s="gone" data-kw="0" style="height:72px;display:flex;align-items:center;gap:12px;padding:0 16px"><span class="leds"><i class="o"></i></span><span style="flex:1"><b style="display:block;font-size:17px">Garden pump</b><span class="t2">Offline, last seen 18:40</span></span><span class="rk s"><input type="checkbox" role="switch" aria-label="Garden pump"  disabled><span class="cap"><i class="u"></i><i class="d"></i></span></span></label>
+<div class="m" data-empty hidden style="padding:28px 20px;text-align:center"><p class="big" data-et>No device by that name</p><p class="t2" style="margin:6px 0 18px">Clear the search or add a new one.</p><button class="k" data-clear>Clear search</button></div></div>
+<section class="m g" style="position:absolute;left:14px;right:14px;bottom:36px;height:124px;display:flex;align-items:center;padding:0 18px 0 12px;text-align:left"><div class="win" style="width:172px"><svg viewBox="0 5 96 55" aria-hidden="true" data-g="sum" data-min="0" data-max="12" data-sweep="38"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M73.72 20.90A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(-13.3deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><div style="flex:1;text-align:right"><p class="val" style="font-size:36px;line-height:38px"><span data-tot>3.9</span><small>kW</small></p><p class="lab">of 12 kW allowed</p></div></section></div>
+</div></section><section id="small"><h2>Watch and widgets</h2><div class="frame" style="width:640px;height:540px">
+<!-- screen: small -->
+<div class="ga" data-screen="small" style="--cab:#8E979B;width:640px;height:540px"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="640" cy="540" r="520" fill-opacity="0.110"/><circle cx="640" cy="540" r="370" fill-opacity="0.110"/><circle cx="640" cy="540" r="220" fill-opacity="0.110"/></g></svg>
+<div style="position:absolute;left:74px;top:40px;display:flex;gap:96px"><div class="night" style="width:198px;height:242px;border-radius:44px;background:#000;display:grid;place-items:center;position:relative"><div class="rnd" style="width:182px;height:182px"><svg data-g="w1" data-min="0" data-max="12" data-sweep="135" viewBox="0 0 200 200" style="width:100%;height:100%" role="img" aria-label="Load now"><path class="arc" d="M34.95 165.05A92 92 0 1 1 191.95 102.89"/><path class="lim" style="stroke-width:6" d="M190.96 102.86A91 91 0 0 1 164.35 164.35"/><path class="tk b" d="M39.19 160.81L47.67 152.33"/><text class="sn" x="56.16" y="148.44" font-size="13">0</text><path class="tk" d="M30.42 150.55L35.28 147.02"/><path class="tk" d="M23.37 139.04L28.72 136.32"/><path class="tk" d="M18.21 126.58L23.92 124.72"/><path class="tk" d="M15.06 113.45L20.98 112.51"/><path class="tk b" d="M14.00 100.00L26.00 100.00"/><text class="sn" x="38.00" y="104.60" font-size="13">2</text><path class="tk" d="M15.06 86.55L20.98 87.49"/><path class="tk" d="M18.21 73.42L23.92 75.28"/><path class="tk" d="M23.37 60.96L28.72 63.68"/><path class="tk" d="M30.42 49.45L35.28 52.98"/><path class="tk b" d="M39.19 39.19L47.67 47.67"/><text class="sn" x="56.16" y="60.76" font-size="13">4</text><path class="tk" d="M49.45 30.42L52.98 35.28"/><path class="tk" d="M60.96 23.37L63.68 28.72"/><path class="tk" d="M73.42 18.21L75.28 23.92"/><path class="tk" d="M86.55 15.06L87.49 20.98"/><path class="tk b" d="M100.00 14.00L100.00 26.00"/><text class="sn" x="100.00" y="42.60" font-size="13">6</text><path class="tk" d="M113.45 15.06L112.51 20.98"/><path class="tk" d="M126.58 18.21L124.72 23.92"/><path class="tk" d="M139.04 23.37L136.32 28.72"/><path class="tk" d="M150.55 30.42L147.02 35.28"/><path class="tk b" d="M160.81 39.19L152.33 47.67"/><text class="sn" x="143.84" y="60.76" font-size="13">8</text><path class="tk" d="M169.58 49.45L164.72 52.98"/><path class="tk" d="M176.63 60.96L171.28 63.68"/><path class="tk" d="M181.79 73.42L176.08 75.28"/><path class="tk" d="M184.94 86.55L179.02 87.49"/><path class="tk b" d="M186.00 100.00L174.00 100.00"/><text class="sn" x="162.00" y="104.60" font-size="13">10</text><path class="tk" d="M184.94 113.45L179.02 112.51"/><path class="tk" d="M181.79 126.58L176.08 124.72"/><path class="tk" d="M176.63 139.04L171.28 136.32"/><path class="tk" d="M169.58 150.55L164.72 147.02"/><path class="tk b" d="M160.81 160.81L152.33 152.33"/><text class="sn" x="143.84" y="148.44" font-size="13">12</text><g class="sh"><g class="ndl" style="transform-origin:100px 100px;transform:rotate(-40.5deg)"><path style="stroke-width:3.400" d="M100 122V22"/></g></g><circle class="hub" cx="100" cy="100" r="12"/><circle cx="100" cy="98.500" r="7.500" fill="#fff" fill-opacity=".10"/></svg></div><p class="val" style="position:absolute;bottom:46px;font-size:20px;line-height:22px;color:#F6E8C8">4.2<small style="color:#F6E8C8">kW</small></p></div>
+<div style="width:198px;height:242px;border-radius:44px;background:var(--amber);color:var(--on-amber);padding:26px 20px 20px;display:flex;flex-direction:column;--mark:#2B1700;--mark-2:rgba(43,23,0,.55);--live:#2B1700"><p class="big">Chamber hot</p><p style="font:600 72px/70px var(--num);margin:auto 0 0">58<span style="font-size:26px">°C</span></p><p style="margin-bottom:12px">Limit is 54</p><button class="k" style="height:44px">Slow down</button></div></div>
+<div style="position:absolute;left:50px;right:50px;bottom:40px;display:flex;gap:26px"><div style="width:346px;height:158px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center"><div class="m g " data-g="a" data-min="0" data-max="8" data-sweep="38" data-lim="1.01" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(19.9deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>6.1</span><small>kW</small></p><p class="lab">Solar</p></div><div class="m g " data-g="b" data-min="0" data-max="100" data-sweep="38" data-lim="1.01" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(16.7deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>72</span><small>%</small></p><p class="lab">Battery</p></div><div class="m g " data-g="c" data-min="0" data-max="12" data-sweep="38" data-lim="0.84" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M73.72 20.90A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(-11.4deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>4.2</span><small>kW</small></p><p class="lab">Load</p></div></div>
+<div class="m" style="width:158px;height:158px;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:flex-start"><b>Frame</b><p class="t2">22 left</p><div style="margin-top:auto"><div class="cnt" data-c="f" role="img" aria-label="Frame 14"><span class=""><i style="--n:1">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:4">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div></div></div></div></div>
+</div></section><section id="rules"><h2>Gauge: fixed rules</h2><div class="frame" style="width:1280px;height:820px">
+<!-- screen: rules -->
+<div class="ga" data-screen="rules" style="width:1280px;height:820px"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><g fill="#fff"><circle cx="1280" cy="820" r="980" fill-opacity="0.055"/><circle cx="1280" cy="820" r="700" fill-opacity="0.055"/><circle cx="1280" cy="820" r="420" fill-opacity="0.055"/></g></svg>
+<style>.ga .sheet h2{font:600 20px/24px var(--num);margin-bottom:10px}.ga .sheet ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--t2)}.ga .sheet li b{color:var(--t)}</style>
+<div class="sheet" style="position:absolute;inset:28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-content:start;grid-auto-rows:auto">
+<header class="m" style="grid-column:span 6;padding:22px 24px;display:flex;gap:20px;align-items:center"><div class="lamp" style="height:64px;width:28px;border-radius:8px"></div><div><h1 style="font:600 54px/54px var(--num);letter-spacing:-.5px">Gauge</h1><p style="font-size:18px;line-height:25px;margin-top:6px">Machined plates on a coloured cabinet. One glance at a needle tells you if things are fine.</p></div></header>
+<div style="grid-column:span 6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"><div class="m g " data-g="r1" data-min="0" data-max="100" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(-6.1deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>42</span><small>%</small></p><p class="lab">Fine</p></div><div class="m g warn" data-g="r2" data-min="0" data-max="100" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(33.4deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>94</span><small>%</small></p><p class="lab">Look here</p></div><div class="m g old" data-g="r3" data-min="0" data-max="100" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(-6.1deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>42</span><small>%</small></p><p class="lab">Old value</p></div><div class="night" style="display:grid"><div class="m g " data-g="r4" data-min="0" data-max="100" data-sweep="38" data-lim="0.9" style="padding:7px 7px 10px"><div class="win"><svg viewBox="0 5 96 55" aria-hidden="true"><path class="arc" d="M12.91 29.08A57 57 0 0 1 83.09 29.08"/><path class="lim" d="M77.86 23.11A59 59 0 0 1 84.32 27.51"/><path class="tk b" d="M12.91 29.08L17.83 35.39"/><path class="tk" d="M19.16 24.84L21.43 28.72"/><path class="tk" d="M25.91 21.45L27.66 25.60"/><path class="tk" d="M33.06 18.99L34.24 23.34"/><path class="tk" d="M40.46 17.50L41.06 21.96"/><path class="tk b" d="M48.00 17.00L48.00 25.00"/><path class="tk" d="M55.54 17.50L54.94 21.96"/><path class="tk" d="M62.94 18.99L61.76 23.34"/><path class="tk" d="M70.09 21.45L68.34 25.60"/><path class="tk" d="M76.84 24.84L74.57 28.72"/><path class="tk b" d="M83.09 29.08L78.17 35.39"/><g class="sh"><g class="ndl" style="transform-origin:48px 74px;transform:rotate(-6.1deg)"><path d="M48 74V16"/></g></g><circle class="hub" cx="48" cy="74" r="22"/></svg></div><p class="val" style="margin-top:6px"><span data-v>42</span><small>%</small></p><p class="lab">At night</p></div></div></div>
+<section class="m" style="grid-column:span 5;padding:16px 18px;"><h2>Colour</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px"><div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:#E4501B;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span><span><b style="display:block;line-height:17px">Needle</b><span class="lab">#E4501B</span></span></div><div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:linear-gradient(#FFB94F,#FFA21F);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span><span><b style="display:block;line-height:17px">Look here</b><span class="lab">#FFB94F</span></span></div><div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:#17A45C;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span><span><b style="display:block;line-height:17px">On</b><span class="lab">#17A45C</span></span></div><div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:linear-gradient(#E9EBED,#D6DADD);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span><span><b style="display:block;line-height:17px">Plate</b><span class="lab">#E9EBED</span></span></div><div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:radial-gradient(105% 125% at 50% 120%,#FFDF9E,#FBF1DA 52%,#F2ECDF);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span><span><b style="display:block;line-height:17px">Lit window</b><span class="lab">#FFDF9E</span></span></div><div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:#CF2E17;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span><span><b style="display:block;line-height:17px">Limit, down</b><span class="lab">#CF2E17</span></span></div></div><p class="t2" style="margin-top:14px">Orange is always the live value, and the one go key. Amber fills the whole gauge past its limit.</p></section>
+<section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Cabinet, one per app</h2><div style="display:flex;gap:8px;margin-bottom:12px"><span aria-hidden="true" style="flex:1;height:52px;border-radius:8px;background:#2E6470;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></span><span aria-hidden="true" style="flex:1;height:52px;border-radius:8px;background:#8C3B26;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></span><span aria-hidden="true" style="flex:1;height:52px;border-radius:8px;background:#5C6B3C;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></span><span aria-hidden="true" style="flex:1;height:52px;border-radius:8px;background:#6A4A5E;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></span><span aria-hidden="true" style="flex:1;height:52px;border-radius:8px;background:#8E979B;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></span></div><p class="t2">Petrol, rust, moss, plum or steel, with three large tonal circles from one corner. At night a dark version. Never text on it.</p></section>
+<section class="m" style="grid-column:span 3;padding:16px 18px;"><h2>Parts</h2><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px"><div class="cnt" data-c="r" role="img" aria-label="Counter 0284"><span class=""><i style="--n:0">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:2">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class=""><i style="--n:8">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span><span class="f"><i style="--n:4">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</i></span></div><span style="display:flex;gap:14px"><span class="rk"><input type="checkbox" role="switch" aria-label="Example switch on" data-on ><span class="cap"><i class="u"></i><i class="d"></i></span></span><span class="rk"><input type="checkbox" role="switch" aria-label="Example switch off"  ><span class="cap"><i class="u"></i><i class="d"></i></span></span></span></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="leds"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="w"></i><i class="o"></i></div><button class="k">Key</button><button class="k go">Go</button></div></section>
+<section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Which part for what</h2><ul><li><b>Small gauge:</b> a value with a limit</li><li><b>Large dial:</b> the one main value</li><li><b>Counter:</b> totals that only go up or down</li><li><b>Tuner scale:</b> time, or choosing from a range</li><li><b>Lamp windows:</b> how many of a few are on</li><li><b>Rocker:</b> real things you switch</li></ul></section>
+<section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Grid and type</h2><ul><li>3 columns on phone and panel, 12 on desktop</li><li>8 px between plates, 16 inside, radius 14, keys 8</li><li>Header plate first: lamp, state in words, one key</li><li>Barlow Semi Condensed for numbers and titles</li><li>Barlow 15 for text, 13 for labels, never smaller</li></ul></section>
+<section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Motion</h2><ul><li>Needles swing 700 ms with a little overshoot</li><li>While you drag they follow in 180 ms</li><li>Counter drums roll 520 ms</li><li>Rockers resist, then snap over in 150 ms</li><li>Keys go down 3 px in 80 ms</li><li>A needle never leaves its scale</li></ul></section>
+<section class="m" style="grid-column:span 6;padding:16px 18px;align-self:stretch"><h2>Set per app</h2><ul><li>Cabinet colour, day and night or follow the system</li><li>The main value, and where each limit sits</li><li>Which plates exist and their order</li><li>Which values deserve a gauge: three to five per screen</li></ul></section>
+<section class="m" style="grid-column:span 6;padding:16px 18px;"><h2>Never</h2><ul><li>Screws, wood, brushed metal, rust, glass glare, LCD fonts</li><li>A gauge for something without a scale</li><li>Orange for decoration, amber for anything but a warning</li><li>A plate inside a plate</li></ul></section>
+</div></div>
+</div></section>
+<script>/* behaviour, once per screen */
+document.querySelectorAll('.frame>.ga').forEach(root=>{
+const $=(s,r=root)=>r.querySelector(s),$$=(s,r=root)=>[...r.querySelectorAll(s)];
+$$('[data-v]').forEach(e=>{if(e.matches('input'))e.value=e.dataset.v});$$('[data-on]').forEach(e=>e.checked=true);
+/* a needle never leaves its scale */
+const aim=(g,v)=>{const a=+g.dataset.min,b=+g.dataset.max,s=+g.dataset.sweep;$('.ndl',g).style.transform=`rotate(${-s+2*s*Math.max(0,Math.min(1,(v-a)/(b-a)))}deg)`};
+const gauge=(k,v,f)=>{const g=$(`[data-g=${k}]`);aim(g,v);const o=$('[data-v]',g);if(o)o.textContent=f?f(v):v;if(g.dataset.lim)g.classList.toggle('warn',(v-g.dataset.min)/(g.dataset.max-g.dataset.min)>=+g.dataset.lim)};
+const count=(k,s)=>{const c=$(`[data-c=${k}]`);$$('i',c).forEach((e,i)=>e.style.setProperty('--n',s[i]))};
+$$('[role=radiogroup]').forEach(l=>$$('[role=radio]',l).forEach(b=>b.addEventListener('click',()=>$$('[role=radio]',l).forEach(o=>o.setAttribute('aria-checked',o===b)))));
+$$('.rk input').forEach(i=>i.addEventListener('change',()=>{if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}));
+if(root.dataset.screen==='house'){
+  const day=$('[data-day]'),r=$('input',day),sun=h=>h>6.6&&h<18.2?Math.pow(Math.max(0,Math.sin((h-6.6)/11.6*Math.PI)),1.25)*6.4*(h>=13&&h<14.4?.68:1):0,f1=v=>Math.abs(v)<.05?'0.0':v.toFixed(1).replace('-','−');
+  const upd=()=>{const h=+r.value/4,s=sun(h);let load=0;$$('[data-kw]').forEach(d=>{if(d.checked)load+=+d.dataset.kw});let made=0,used=0;for(let x=0;x<=h;x+=.25){made+=sun(x)/4;used+=load/4*.36}
+    const bat=Math.max(8,Math.min(100,24+made*1.7-(h>18?(h-18)*6:0))),spare=s-load,grid=spare>=0||bat>10&&load<6?0:-spare;
+    $('.ptr',day).style.left=(16+h*46)/11.36+'%';$('[data-clock]').textContent=String(h|0).padStart(2,'0')+':'+String(h%1*60).padStart(2,'0');
+    const col=Math.min(47,Math.floor(h*2));$$('[data-col]').forEach(c=>c.classList.toggle('on',+c.dataset.col===col));
+    gauge('load',load);$('[data-load]').textContent=f1(load);$('[data-hero]').classList.toggle('warn',load>=10);gauge('sun',s,f1);gauge('bat',bat,v=>Math.round(v));gauge('grid',grid,f1);gauge('water',46+Math.min(20,made*.35),v=>Math.round(v));
+    count('made',String(Math.round(made*10)).padStart(4,'0'));count('used',String(Math.round(used*10)).padStart(4,'0'));
+    $('[data-head]').textContent=load>=10?'Close to the limit':grid?'Buying from the grid':spare>=0?'Running on the roof':'Running on the battery';$('[data-sub]').textContent=load>=10?'Switch something off, the fuse trips at 12 kW':grid?f1(grid)+' kW coming in':spare>=0?f1(spare)+' kW spare, going into the battery':'Battery covers '+f1(-spare)+' kW';$('[data-lamp]').style.background=load>=10?'#FF8A2B':''};
+  r.addEventListener('input',()=>{root.firstElementChild.nextElementSibling.classList.add('scrub');upd()});r.addEventListener('change',()=>root.firstElementChild.nextElementSibling.classList.remove('scrub'));$$('[data-kw]').forEach(d=>d.addEventListener('change',upd));upd();
+}
+if(root.dataset.screen==='panels')$$('[data-panel]').forEach(p=>{let on=true;const g=k=>$(`[data-g=${k}]`,p),was=$('[data-g=box] [data-v]',p).textContent;$('[data-pause]',p).addEventListener('click',e=>{on=!on;e.currentTarget.textContent=on?'Pause':'Resume';$('[data-pt]',p).textContent=on?'3 h 12 min left':'Paused';$('[data-ps]',p).textContent=on?'Lamp bracket, PETG':'Nozzle parked, bed stays warm';$('[data-plamp]',p).classList.toggle('o',!on);aim(g('noz'),on?238:150);$('[data-v]',g('noz')).textContent=on?238:150})});
+if(root.dataset.screen==='meter'){
+  const AV=[1.4,2,2.8,4,5.6,8,11,16,22],TV=[1,2,4,8,15,30,60,125,250,500,1000],S={av:5,tv:7},ISO=[100,200,400,800,1600];let iso=2,frame=14;
+  const upd=()=>{const over=12+Math.log2(ISO[iso]/100)-Math.log2(AV[S.av]**2*TV[S.tv]),d=Math.round(over*3)/3,c=Math.max(-3.3,Math.min(3.3,d));$('[data-mn]').style.transform=`rotate(${c*15}deg)`;const a=Math.abs(d),t=a.toFixed(1).replace('.0','').replace('.3','⅓').replace('.7','⅔').replace(/^0(?=.)/,'');$('[data-dev]').textContent=a<.2?'0':(d>0?'+':'−')+t;$('[data-say]').textContent=a<.4?'Spot on':(a>1.4?'stops ':'stop ')+(d>0?'too bright':'too dark');$('[data-mg]').classList.toggle('warn',a>=2.5)};
+  $$('[data-reel]').forEach(b=>{const k=b.dataset.reel,reel=$('.reel',b),inp=$('input',b),n=reel.children.length;let x0=null,s0,m=0;const put=i=>{i=Math.max(0,Math.min(n-1,i));const ch=S[k]!==i;S[k]=i;inp.value=i;reel.style.transform=`translateX(${-60*i}px)`;[...reel.children].forEach((e,j)=>e.classList.toggle('on',j===i));if(ch&&navigator.vibrate)try{navigator.vibrate(4)}catch(e){}upd()};b._put=put;inp.style.pointerEvents='none';
+    b.addEventListener('pointerdown',e=>{x0=e.clientX;s0=S[k];m=b.getBoundingClientRect().width/b.offsetWidth||1;reel.classList.add('drag');try{b.setPointerCapture(e.pointerId)}catch(_){}});
+    b.addEventListener('pointermove',e=>{if(x0===null)return;const p=Math.max(-.3,Math.min(n-.7,s0-(e.clientX-x0)/m/60));put(Math.round(p));reel.style.transform=`translateX(${-60*p}px)`});
+    const end=e=>{if(x0===null)return;const dx=(e.clientX-x0)/m;reel.classList.remove('drag');if(Math.abs(dx)<4){const r=b.getBoundingClientRect();put(S[k]+Math.round((e.clientX-r.left-r.width/2)/m/60))}else put(S[k]);x0=null};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);inp.addEventListener('input',()=>put(+inp.value));put(S[k])});
+  $('[data-match]').addEventListener('click',()=>{let best=0,bd=99;TV.forEach((t,i)=>{const d=Math.abs(12+Math.log2(ISO[iso]/100)-Math.log2(AV[S.av]**2*t));if(d<bd){bd=d;best=i}});$('[data-reel=tv]')._put(best)});
+  $('[data-iso]').addEventListener('click',e=>{iso=(iso+1)%5;e.currentTarget.textContent='ISO '+ISO[iso];upd()});
+  const fr=()=>{count('frame',String(frame).padStart(2,'0'));$$('[data-fr] i').forEach((l,i)=>l.className=i<Math.ceil((36-frame)/2)?'':'o');$('[data-left]').textContent=frame<36?36-frame+' left on this roll':'Roll is full'};$('[data-log]').addEventListener('click',()=>{if(frame<36){frame++;fr()}});fr();
+}
+if(root.dataset.screen==='list'){
+  const dv=$$('.dv'),q=$('[data-q]');let kind='all';const f=()=>{let n=0;dv.forEach(d=>{const on=$('.rk input',d).checked,ok=(kind==='all'||(kind==='on')===on)&&$('b',d).textContent.toLowerCase().includes(q.value.trim().toLowerCase());d.hidden=!ok;n+=ok});$('[data-empty]').hidden=n>0},sum=()=>{let t=0,n=0;dv.forEach(d=>{const on=$('.rk input',d).checked;$('.leds i',d).className=on?'':'o';if(on){n++;t+=+d.dataset.kw}});$('[data-sum]').textContent=n?`${n} on, using ${t.toFixed(1)} kW`:'Everything is off';$('[data-tot]').textContent=t.toFixed(1);const g=$('[data-g=sum]');aim(g,t);g.closest('.g').classList.toggle('warn',t>=10)};
+  q.addEventListener('input',f);$$('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;f()}));$('[data-clear]').addEventListener('click',()=>{q.value='';kind='all';$$('[data-kind]').forEach((b,i)=>b.setAttribute('aria-checked',i===0));f()});dv.forEach(d=>$('.rk input',d).addEventListener('change',sum));
+}
+/* needles swing up from rest once */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$$('.ndl').forEach(n=>{const to=n.style.transform;n.animate([{transform:`rotate(${n.closest('[data-sweep="135"]')?-135:-45}deg)`},{transform:to}],{duration:900,easing:'cubic-bezier(.3,1.25,.5,1)'})});
+
+});</script></body></html>
