@@ -1,0 +1,17 @@
+.st{
+  /* colour */
+  --base:#0E0F11; --t1:#FFFFFF; --t2:rgba(255,255,255,.80); --t3:rgba(255,255,255,.68);
+  --well:rgba(255,255,255,.09); --well-2:rgba(255,255,255,.16); --line:rgba(255,255,255,.14);
+  --solid:#2A2B2E; --ink:#121316;
+  --accent:#FF8A4C; --accent-2:#FF5C8D; --error:#FFB08A; --error-bg:#2A1A12;
+  /* glass */
+  --glass-tint:rgba(20,21,25,.40); --glass-blur:blur(28px) saturate(1.8) brightness(.6);
+  /* stage light: the content itself, blurred */
+  --amb-blur:70px; --amb-sat:1.75; --amb-lum:.36;
+  /* radius: inner = outer minus the gap between them */
+  --r-dock:24px; --r-btn:17px; --r-well:16px; --r-media:7px; --r-key:6px;
+  /* space: multiples of 4 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px;
+  /* motion */
+  --ease:cubic-bezier(.22,.9,.24,1); --press:170ms; --move:300ms; --light:520ms;
+}

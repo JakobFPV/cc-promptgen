@@ -1,0 +1,16 @@
+.is{
+  /* colour: grey housing, dark display, up to four parameter colours */
+  --body:#DCDFE1; --recess:#C8CCCF; --edge:#AEB3B7; --key:#F4F5F6; --key-lo:#E6E8EA;
+  --ink:#16181A; --ink-2:#4B5055;
+  --disp:#141618; --disp-t:#F3F4F2; --disp-2:#9BA1A6; --disp-3:#2B2F32;
+  --p1:#E8481C; --p2:#1D5FD0; --p3:#E9A800; --p4:#1C8757;          /* on the housing */
+  --d1:#FF6F43; --d2:#74ABFF; --d3:#FFC73F; --d4:#55D59C;          /* the same four on the display */
+  /* radius */
+  --r-disp:22px; --r-key:13px; --r-mod:20px;
+  /* type */
+  --font:'Schibsted Grotesk',"Helvetica Neue",Arial,sans-serif;
+  /* motion: down fast, up slower, everything else follows the finger 1:1 */
+  --down:40ms; --up:140ms; --ease:cubic-bezier(.2,.8,.3,1);
+  --travel:3px;
+}
+.is.night{--body:#1C1E20;--recess:#121415;--edge:#0B0C0D;--key:#303438;--key-lo:#292C30;--ink:#F1F2F3;--ink-2:#A9AFB4;--disp:#0C0D0E}

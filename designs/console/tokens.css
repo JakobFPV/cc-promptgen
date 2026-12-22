@@ -1,0 +1,14 @@
+.co{
+  /* colour: black, four greys, three signals */
+  --bg:#000000; --bg-1:#0D0F0E; --bg-2:#1B1E1D; --line:#2C302E;
+  --t1:#F4F6F5; --t2:#B9BFBC; --t3:#868D89;
+  --focus:#7CB8FF; --warn:#FFB454; --fail:#FF7A6B;
+  /* cell: every width is n cells, every height n rows */
+  --fs:13.3333px; --cw:8px; --ch:20px;
+  /* two sizes only: 1x and 2x */
+  --fs2:26.6667px; --ch2:40px;
+  --font:'Geist Mono',ui-monospace,'SF Mono','Cascadia Mono',Menlo,monospace;
+  /* motion: input is instant, only data moves */
+  --press:0ms; --release:120ms; --settle:240ms;
+}
+.co.touch{--fs:15px;--cw:9px;--ch:24px;--fs2:30px;--ch2:48px}
