@@ -1,0 +1,9 @@
+{
+  "name": "code-prompt-writer",
+  "description": "Turns a rough idea, feature or bug into a ready-to-paste prompt for Claude Code, with a design concept first, efficient testing and publish-safe defaults.",
+  "author": { "name": "JakobFPV", "url": "https://github.com/JakobFPV" },
+  "homepage": "https://github.com/JakobFPV/code-prompt-writer",
+  "repository": "https://github.com/JakobFPV/code-prompt-writer",
+  "license": "MIT",
+  "keywords": ["prompt", "claude-code", "planning", "skill"]
+}

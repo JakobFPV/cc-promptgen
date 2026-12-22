@@ -1,0 +1,12 @@
+{
+  "name": "jakobfpv",
+  "owner": { "name": "JakobFPV", "url": "https://github.com/JakobFPV" },
+  "description": "Claude Code skills by JakobFPV",
+  "plugins": [
+    {
+      "name": "code-prompt-writer",
+      "source": "./",
+      "description": "Turns a rough idea, feature or bug into a ready-to-paste prompt for Claude Code."
+    }
+  ]
+}

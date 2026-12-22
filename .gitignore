@@ -1,0 +1,13 @@
+# Local files and secrets
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+.claude/settings.local.json
+
+# Packaged builds
+*.plugin
+*.zip
