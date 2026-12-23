@@ -99,23 +99,23 @@
    everything follows from it: where the cap sits, how much front wall shows, its size, the shade from the frame and the
    shadow on the plate. The front lip of the well hides whatever is below the plate, which is what makes it look deep */
 @property --sk-h{syntax:'<number>';inherits:true;initial-value:4}
-.ga .sk{--sk-h:4;--w:56px;--d:50px;position:relative;display:block;flex:none;width:var(--w);height:var(--d);border-radius:11px;background:linear-gradient(#050606,#15181A);box-shadow:0 0 0 1.500px var(--bezel),0 0 0 2.500px var(--bezel-2);transition:--sk-h 130ms cubic-bezier(.2,.7,.3,1)}
+.ga .sk{--sk-h:4;--w:56px;--d:50px;position:relative;display:block;flex:none;width:var(--w);height:var(--d);border-radius:12px;background:linear-gradient(#050606,#15181A);box-shadow:0 0 0 1.500px var(--bezel),0 0 0 2.500px var(--bezel-2);transition:--sk-h 130ms cubic-bezier(.2,.7,.3,1)}
 .ga .sk input{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;z-index:2}
 .ga .sk:has(:focus-visible){outline:3px solid #3B8CFF;outline-offset:4px}
-.ga .sk:has(:checked){--sk-h:0;transition:--sk-h 110ms cubic-bezier(.2,.7,.3,1)}
+.ga .sk:has(:checked){--sk-h:-1;transition:--sk-h 110ms cubic-bezier(.2,.7,.3,1)}
 .ga .sk.dn,.ga .sk:has(:active:not(:disabled)){--sk-h:-3;transition:--sk-h 70ms cubic-bezier(.3,.6,.4,1)}
 .ga .sk::before{content:"";position:absolute;left:5px;right:5px;bottom:-5px;height:12px;border-radius:9px;background:#000;filter:blur(4px);opacity:calc(var(--sk-h)*.075)}
-.ga .sk .well{position:absolute;inset:0;clip-path:inset(-20px 0 2px 0 round 10px)}
+.ga .sk .well{position:absolute;inset:0;clip-path:inset(-20px 0 2px 0 round 11px)}
 /* the far wall of the well, seen only once the cap is below the plate */
-.ga .sk .well::before{content:"";position:absolute;left:2px;right:2px;top:2px;bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#0B0D0E,transparent 9%,transparent 91%,#0B0D0E),linear-gradient(#0A0C0D,#23292C 10px,#121517 22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.ga .sk .well::before{content:"";position:absolute;left:2px;right:2px;top:2px;bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#0B0D0E,transparent 9%,transparent 91%,#0B0D0E),linear-gradient(#0A0C0D,#23292C 10px,#121517 22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
 .ga .sk .cap{position:absolute;left:2px;right:2px;top:2px;height:calc(var(--d) - 8px);transform-origin:50% 60%;transform:translateY(calc((4 - var(--sk-h))*1px)) scaleX(calc(1 - (4 - var(--sk-h))*.0025))}
 .ga .sk .cap i{position:absolute;display:block}
-.ga .sk .wall{left:0;right:0;top:50%;bottom:-14px;border-radius:8px;background:linear-gradient(90deg,rgba(0,0,0,.30),transparent 14%,transparent 86%,rgba(0,0,0,.30)),linear-gradient(var(--cap-w1) calc(100% - 16px),var(--cap-w2) calc(100% - 7px))}
-.ga .sk .top{inset:0;overflow:hidden;border-radius:9px;background:linear-gradient(var(--cap-1),var(--cap-2) 62%,var(--cap-3));box-shadow:inset 0 1px 0 #fff,inset 1.500px 0 1px -1px rgba(255,255,255,.9),inset -1.500px 0 1px -1px rgba(255,255,255,.7),inset 0 -1.500px 1px rgba(255,255,255,.75)}
+.ga .sk .wall{left:0;right:0;top:50%;bottom:-14px;border-radius:10px;background:linear-gradient(90deg,rgba(0,0,0,.30),transparent 14%,transparent 86%,rgba(0,0,0,.30)),linear-gradient(var(--cap-w1) calc(100% - 16px),var(--cap-w2) calc(100% - 7px))}
+.ga .sk .top{inset:0;overflow:hidden;border-radius:10px;background:linear-gradient(var(--cap-1),var(--cap-2) 62%,var(--cap-3));box-shadow:inset 0 1px 0 #fff,inset 1.500px 0 1px -1px rgba(255,255,255,.9),inset -1.500px 0 1px -1px rgba(255,255,255,.7),inset 0 -1.500px 1px rgba(255,255,255,.75)}
 /* finger dish */
 .ga .sk .top::before{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:15px;border-radius:6px;background:linear-gradient(rgba(20,28,34,.20),rgba(20,28,34,.05) 45%,rgba(255,255,255,.55));box-shadow:0 1px 0 rgba(255,255,255,.7)}
 /* shade the frame throws on a sunken cap: longer and darker the deeper it is */
-.ga .sk .top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,16,.62),rgba(6,12,16,.20) calc((4 - var(--sk-h))*1px),rgba(6,12,16,.10) calc((4 - var(--sk-h))*2.4px),rgba(6,12,16,.07));opacity:calc((4 - var(--sk-h))*.062)}
+.ga .sk .top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,16,.62),rgba(6,12,16,.32) calc((4 - var(--sk-h))*1px),rgba(6,12,16,.18) calc((4 - var(--sk-h))*2.4px),rgba(6,12,16,.16));opacity:calc((4 - var(--sk-h))*.074)}
 .ga .sk .lit{z-index:1;left:12px;right:12px;top:9px;height:5px;border-radius:2.500px;background:#5B6469;box-shadow:inset 0 1px 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.7);transition:background 90ms,box-shadow 160ms}
 .ga .sk :checked~.well .lit{background:linear-gradient(#5CF0A6,#20C873);box-shadow:0 0 3px rgba(43,213,129,.9),0 0 11px 2px rgba(43,213,129,.6)}
 .ga .sk:has(:disabled){opacity:.45}
@@ -410,7 +410,7 @@
 9</i></span></div><span style="display:flex;gap:14px"><span class="sk"><input type="checkbox" role="switch" aria-label="Example switch on" data-on ><span class="well"><span class="cap"><i class="wall"></i><i class="top"></i><i class="lit"></i></span></span></span><span class="sk"><input type="checkbox" role="switch" aria-label="Example switch off"  ><span class="well"><span class="cap"><i class="wall"></i><i class="top"></i><i class="lit"></i></span></span></span></span></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="leds"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="w"></i><i class="o"></i></div><button class="k">Key</button><button class="k go">Go</button></div></section>
 <section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Which part for what</h2><ul><li><b>Small gauge:</b> a value with a limit</li><li><b>Large dial:</b> the one main value</li><li><b>Counter:</b> totals that only go up or down</li><li><b>Tuner scale:</b> time, or choosing from a range</li><li><b>Lamp windows:</b> how many of a few are on</li><li><b>Latch key:</b> real things you switch</li></ul></section>
 <section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Grid and type</h2><ul><li>3 columns on phone and panel, 12 on desktop</li><li>8 px between plates, 16 inside, radius 14, keys 8</li><li>Header plate first: lamp, state in words, one key</li><li>Barlow Semi Condensed for numbers and titles</li><li>Barlow 15 for text, 13 for labels, never smaller</li></ul></section>
-<section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Motion</h2><ul><li>Needles swing 700 ms with a little overshoot</li><li>While you drag they follow in 180 ms</li><li>Counter drums roll 520 ms</li><li>Latch keys go 7 px down, 3 back up, no bounce</li><li>Keys go down 2 px in 80 ms</li><li>A needle never leaves its scale</li></ul></section>
+<section class="m" style="grid-column:span 4;padding:16px 18px;"><h2>Motion</h2><ul><li>Needles swing 700 ms with a little overshoot</li><li>While you drag they follow in 180 ms</li><li>Counter drums roll 520 ms</li><li>Latch keys go 7 px down, 2 back up, no bounce</li><li>Keys go down 2 px in 80 ms</li><li>A needle never leaves its scale</li></ul></section>
 <section class="m" style="grid-column:span 6;padding:16px 18px;align-self:stretch"><h2>Set per app</h2><ul><li>Cabinet colour, day and night or follow the system</li><li>The main value, and where each limit sits</li><li>Which plates exist and their order</li><li>Which values deserve a gauge: three to five per screen</li></ul></section>
 <section class="m" style="grid-column:span 6;padding:16px 18px;"><h2>Never</h2><ul><li>Yellowed faces, screws, wood, rust, glass glare, LCD fonts</li><li>A gauge for something without a scale</li><li>Orange for decoration, amber for anything but a warning</li><li>A plate inside a plate</li></ul></section>
 </div></div>
