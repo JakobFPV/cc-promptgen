@@ -11,7 +11,7 @@
   /* signal: orange is the live value, amber asks for attention, green is on, red is down */
   --live:#E4501B; --amber:linear-gradient(#F4C08C,#EBAE76); --on-amber:#2B1700; --ok:#17A45C; --bad:#D7301F; --off:#A9B0B5; --warn-t:#8F3D00;
   --drum:#1B1E20; --drum-t:#F5F7F8;
-  --cap:#DFE3E6; --cap-up:#FBFCFD; --cap-lo:#BCC3C8; --cap-hi:#FFFFFF; --cap-mk:#7F888E;
+  --cap-1:#FBFCFD; --cap-2:#DFE3E6; --cap-3:#D0D6DA; --cap-w1:#A9B1B6; --cap-w2:#4A5256;
   /* shape and grid: 3 columns on a phone or panel, 12 on a desktop, 8 px apart */
   --r:14px; --r-key:8px; --r-lamp:5px; --gap:8px; --pad:16px;
   /* type */
@@ -27,5 +27,5 @@
   --win:linear-gradient(#0E1011,#1A1D1F 60%,#1E2123); --lip:rgba(255,255,255,.10); --seg:#BFC6CA; --limit:#FF5A3C;
   --mark:#F2F4F5; --mark-2:#8D969B; --slot:#121415; --bezel:#0F1112; --bezel-2:rgba(255,255,255,.12);
   --live:#FF6A33; --ok:#35D183; --bad:#FF5A47; --off:#4B5054; --warn-t:#FFB45C; --drum:#0C0D0E; --amber:linear-gradient(#CF9560,#BD8450);
-  --cap:#474D52; --cap-up:#666E74; --cap-lo:#33383C; --cap-hi:#9AA3A8; --cap-mk:#A7AFB4;
+  --cap-1:#ECEFF1; --cap-2:#CDD3D7; --cap-3:#BCC3C8; --cap-w1:#949DA2; --cap-w2:#33393D;
 }

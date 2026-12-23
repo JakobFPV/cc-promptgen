@@ -27,23 +27,23 @@ Exact values are in `tokens.css`; use them unchanged. `reference.html` shows eve
 - Tuner scale: a lit window with ticks and one pointer, for time, progress, or picking from a range. For fixed steps the scale moves under the pointer
 - Segment chart: columns of small blocks over faint unlit ones, for history. The current column is orange
 - Lamp windows: how many of a few things are on
-- Rocker: real things you switch on and off
+- Latch key: real things you switch on and off. Pressed once it stays down and lights up
 - Keys: actions and choices. A chosen key stays down. Fields are recessed
 
-**Rocker:** upright, 46 x 72, in rows 40 x 56, in a dark frame. The cap is two flat faces that meet in the middle, white by day and grey at night, the same colour on and off. On: the top face lies flat, shaded by the frame, and the bottom face tilts about 15 degrees towards you, so it is slightly wider and brighter towards its lower edge. The cap always stays inside its frame. Off: the top face tilts towards you and is darker, because it looks down. Edges are soft: rounded corners, blurred highlights, no hard lines. Never draw a side wall, it can't be seen from the front. The I mark is a small lamp that glows green when on, O is a ring. Underneath it is a native switch with a label, and the whole row is the target.
+**Latch key:** a metal push switch in a black well, 56 x 52, in rows 52 x 48. White cap with a lamp slot above a shallow finger dish; the slot is grey when off and glows green when on. That slot and the black well set it apart from ordinary keys. One number drives the whole drawing: the height of the cap above the plate, +6 px off, -9 at the bottom, -3 when latched. From it follow the position (1 px down per px of depth), the visible front wall, the width (0.5 % narrower per px, so it moves away from you), the shade the frame throws on the cap, and the shadow on the plate, which is gone once the cap is level. The front lip of the well hides everything below the plate and the back wall appears above the cap: that is what makes it look deep, so never scale or fade the cap alone. Underneath it is a native switch with a label, and the whole row is the target.
 
 **States:** outdated or offline values lose their light: grey window, grey needle, no lamps, and the header says since when. Loading: scale without a needle and a dash as value. Empty: one plate with a sentence and a key. Past a limit: amber plate, and the header says what to do. Disabled controls at 45 %.
 
-**Motion:** needles swing 700 ms with a small overshoot and never leave the scale; while dragging they follow in 180 ms. They rise from rest once when the screen opens. Drums roll in 520 ms. Rockers give way a little under the finger, then snap over in 150 ms on release. Keys are low and go down 2 px in 80 ms. Reduced motion: values jump to their place.
+**Motion:** needles swing 700 ms with a small overshoot and never leave the scale; while dragging they follow in 180 ms. They rise from rest once when the screen opens. Drums roll in 520 ms. Latch keys go to the bottom in 75 ms and always reach it, even on a quick tap (hold at least 120 ms). Let go and the spring takes over: switched on, the cap comes back up 6 px and settles latched in 300 ms; switched off, it springs all the way out in 420 ms, about 1 px too far, then settles. Keys are low and go down 2 px in 80 ms. Reduced motion: values jump to their place.
 
-**Touch and keys:** firm haptic when a rocker snaps, light tick per step on a tuner. Touch targets at least 44, however small the control looks. Arrow keys move tuners, space flips rockers.
+**Touch and keys:** firm haptic when a latch key catches or lets go, light tick per step on a tuner. Touch targets at least 44, however small the control looks. Arrow keys move tuners, space presses latch keys.
 
 ## Platforms
 
 - iPhone: three columns, main keys 60 px high at the bottom. macOS menu bar: a 328 px panel of separate plates without a window behind it.
 - Desktop: main dial left over two rows, meters beside it, a full-width scale or chart, switches at the bottom.
 - Watch: one dial on black; a warning fills the screen in amber with one key. Widgets: up to three meters, or one plate with a counter.
-- Web: `tokens.css` and the meter, rocker and counter code in `reference.html`. Native: draw meters and rockers as vectors with the same proportions, no bitmaps.
+- Web: `tokens.css` and the meter, latch key and counter code in `reference.html`. Native: draw meters and latch keys as vectors with the same proportions and animate the one height value with a spring, no bitmaps.
 
 ## Set per app
 
