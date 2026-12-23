@@ -8,7 +8,7 @@ Read this for a new interface, before asking the user about its look. It holds t
 |---|---|---|
 | `stage` | Dark, frosted glass controls floating over the content, which lights the room | Photos, video, music, maps, anything with one main picture |
 | `console` | Black, monospaced text with character charts, dense but calm, fully clickable | Monitoring, logs, statistics, finances, game data, developer and desktop tools, full-screen terminal apps |
-| `gauge` | Clean retro: metal plates on a coloured cabinet, lit needle meters, rolling counters, 3D switches | Home, energy, devices, live values, meters, timers, converters, menu bar panels, widgets, watch apps |
+| `gauge` | Clean retro: metal plates on a coloured cabinet, white needle meters, rolling counters, 3D switches | Home, energy, devices, live values, meters, timers, converters, menu bar panels, widgets, watch apps |
 
 Ask one question with the question tool: "Which look should it have?" Offer four options, each with half a sentence on what it would mean for this app: the best-fitting template first as your recommendation, then the other two, then "Three new directions" (Claude Code designs three mockups to pick from). The user can always type a look of their own instead. If more templates exist one day, offer the three that fit best.
 

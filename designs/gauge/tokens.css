@@ -6,11 +6,12 @@
   --plate:linear-gradient(#E9EBED,#D6DADD); --face:linear-gradient(#FDFDFE,#F0F2F4); --flat:#DEE1E4;
   --edge:inset 0 1px 0 #FFF,0 0 0 .5px rgba(0,0,0,.32); --drop:0 5px 14px rgba(8,22,28,.24);
   --key:linear-gradient(#FDFDFD,#E6E9EB); --key-edge:inset 0 1px 0 #FFF,0 0 0 1px rgba(0,0,0,.2),0 3px 0 1px #A9B0B4,0 6px 5px rgba(0,0,0,.2);
-  --win:radial-gradient(105% 125% at 50% 120%,#FFDF9E,#FBF1DA 52%,#F2ECDF); --lip:rgba(255,255,255,.8); --seg:#3A4347; --limit:#CF2E17;
-  --mark:#23282C; --mark-2:#7F7C72; --slot:#C3C9CD; --bezel:#FBFCFC; --bezel-2:rgba(0,0,0,.18);
+  --win:linear-gradient(#EEF1F3,#FFFFFF 45%,#F6F8F9); --lip:rgba(255,255,255,.8); --seg:#3A4347; --limit:#CF2E17;
+  --mark:#23282C; --mark-2:#7C868C; --slot:#C3C9CD; --bezel:#FBFCFC; --bezel-2:rgba(0,0,0,.18);
   /* signal: orange is the live value, amber asks for attention, green is on, red is down */
   --live:#E4501B; --amber:linear-gradient(#FFB94F,#FFA21F); --on-amber:#2B1700; --ok:#17A45C; --bad:#D7301F; --off:#A9B0B5; --warn-t:#8F3D00;
-  --drum:#1B1E20; --drum-t:#F4F1EA;
+  --drum:#1B1E20; --drum-t:#F5F7F8;
+  --cap:#DFE3E6; --cap-up:#FBFCFD; --cap-lo:#BCC3C8; --cap-hi:#FFFFFF; --cap-mk:#7F888E;
   /* shape and grid: 3 columns on a phone or panel, 12 on a desktop, 8 px apart */
   --r:14px; --r-key:8px; --r-lamp:5px; --gap:8px; --pad:16px;
   /* type */
@@ -19,11 +20,12 @@
   --swing:700ms cubic-bezier(.3,1.25,.5,1); --roll:520ms cubic-bezier(.3,1.1,.4,1); --press:80ms;
 }
 .ga.night,.ga .night{
-  --cab:#12262C; --t:#EFEDE6; --t2:#A9AEAF;
+  --cab:#12262C; --t:#EEF0F1; --t2:#A7AEB2;
   --plate:linear-gradient(#313437,#25282A); --face:linear-gradient(#17191B,#0F1112); --flat:#26292B;
   --edge:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 .5px #000; --drop:0 5px 14px rgba(0,0,0,.42);
   --key:linear-gradient(#4A4E52,#383C3F); --key-edge:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.6),0 3px 0 1px #1B1D1F,0 6px 5px rgba(0,0,0,.4);
-  --win:radial-gradient(105% 125% at 50% 120%,#8A5418,#33220F 50%,#17130E); --lip:rgba(255,255,255,.10); --seg:#C9A468; --limit:#FF5A3C;
-  --mark:#F6E8C8; --mark-2:#A89467; --slot:#121415; --bezel:#0F1112; --bezel-2:rgba(255,255,255,.12);
+  --win:linear-gradient(#0E1011,#1A1D1F 60%,#1E2123); --lip:rgba(255,255,255,.10); --seg:#BFC6CA; --limit:#FF5A3C;
+  --mark:#F2F4F5; --mark-2:#8D969B; --slot:#121415; --bezel:#0F1112; --bezel-2:rgba(255,255,255,.12);
   --live:#FF6A33; --ok:#35D183; --bad:#FF5A47; --off:#4B5054; --warn-t:#FFB45C; --drum:#0C0D0E;
+  --cap:#474D52; --cap-up:#666E74; --cap-lo:#33383C; --cap-hi:#9AA3A8; --cap-mk:#A7AFB4;
 }
