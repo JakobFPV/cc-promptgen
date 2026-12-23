@@ -14,7 +14,7 @@ Exact values are in `tokens.css`; use them unchanged. `reference.html` shows eve
 
 **Plates:** everything sits on metal plates, radius 14, 8 px apart, 16 px inside, light top edge, soft shadow straight down. 3 equal columns on phone and panel (328 px wide), 12 on desktop. The first plate is the header: lamp, state in words, one detail line, one or two keys.
 
-**Colour:** orange `#E4501B` is the live value (needle, pointer, current chart column, last counter drum) and the one go key. Green `#17A45C` is on, or a target zone. Red `#CF2E17` marks limits on scales and means down. Amber fills the plate around a gauge once its value passes the limit, while the face stays white; nothing else may be amber. Text and labels stay neutral.
+**Colour:** orange `#E4501B` is the live value (needle, pointer, current chart column, last counter drum) and the one go key. Green `#17A45C` is on, or a target zone. Red `#CF2E17` marks limits on scales and means down. A muted apricot (`--amber`, `#F4C08C` to `#EBAE76`, darker at night) fills the plate around a gauge once its value passes the limit, while the face stays white; nothing else may be amber. Text and labels stay neutral.
 
 **Type:** Barlow Semi Condensed 600 for numbers and titles (20 titles, 24 values, 36 to 42 for the main value), Barlow 500 and 600 for text: 15, labels 13, never smaller. Tabular digits. Both in `fonts/`.
 
@@ -30,11 +30,11 @@ Exact values are in `tokens.css`; use them unchanged. `reference.html` shows eve
 - Rocker: real things you switch on and off
 - Keys: actions and choices. A chosen key stays down. Fields are recessed
 
-**Rocker:** upright, 46 x 72, in rows 40 x 56, in a dark frame. The cap is two flat faces that meet in the middle, white by day and grey at night, the same colour on and off. On: the top face lies flat, shaded by the frame, and the bottom face tilts 24 degrees towards you, so it is wider and brighter at its lower edge and casts a shadow below. Off: the top face tilts towards you and is darker, because it looks down, with a light upper edge. Never draw a side wall, it can't be seen from the front. The I mark is a small lamp that glows green when on, O is a ring. Underneath it is a native switch with a label, and the whole row is the target.
+**Rocker:** upright, 46 x 72, in rows 40 x 56, in a dark frame. The cap is two flat faces that meet in the middle, white by day and grey at night, the same colour on and off. On: the top face lies flat, shaded by the frame, and the bottom face tilts about 15 degrees towards you, so it is slightly wider and brighter towards its lower edge. The cap always stays inside its frame. Off: the top face tilts towards you and is darker, because it looks down. Edges are soft: rounded corners, blurred highlights, no hard lines. Never draw a side wall, it can't be seen from the front. The I mark is a small lamp that glows green when on, O is a ring. Underneath it is a native switch with a label, and the whole row is the target.
 
 **States:** outdated or offline values lose their light: grey window, grey needle, no lamps, and the header says since when. Loading: scale without a needle and a dash as value. Empty: one plate with a sentence and a key. Past a limit: amber plate, and the header says what to do. Disabled controls at 45 %.
 
-**Motion:** needles swing 700 ms with a small overshoot and never leave the scale; while dragging they follow in 180 ms. They rise from rest once when the screen opens. Drums roll in 520 ms. Rockers give way a little under the finger, then snap over in 150 ms on release. Keys go down 3 px in 80 ms. Reduced motion: values jump to their place.
+**Motion:** needles swing 700 ms with a small overshoot and never leave the scale; while dragging they follow in 180 ms. They rise from rest once when the screen opens. Drums roll in 520 ms. Rockers give way a little under the finger, then snap over in 150 ms on release. Keys are low and go down 2 px in 80 ms. Reduced motion: values jump to their place.
 
 **Touch and keys:** firm haptic when a rocker snaps, light tick per step on a tuner. Touch targets at least 44, however small the control looks. Arrow keys move tuners, space flips rockers.
 
