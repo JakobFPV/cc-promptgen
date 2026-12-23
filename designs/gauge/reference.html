@@ -105,13 +105,13 @@
 .ga .sk:has(:checked){--sk-h:-1;transition:--sk-h 110ms cubic-bezier(.2,.7,.3,1)}
 .ga .sk.dn,.ga .sk:has(:active:not(:disabled)){--sk-h:-3;transition:--sk-h 70ms cubic-bezier(.3,.6,.4,1)}
 .ga .sk::before{content:"";position:absolute;left:5px;right:5px;bottom:-5px;height:12px;border-radius:9px;background:#000;filter:blur(4px);opacity:calc(var(--sk-h)*.075)}
-.ga .sk .well{position:absolute;inset:0;clip-path:inset(-20px 0 2px 0 round 11px)}
+.ga .sk .well{position:absolute;inset:0;clip-path:inset(-20px 2px 2px 2px round 11px)}
 /* the far wall of the well, seen only once the cap is below the plate */
-.ga .sk .well::before{content:"";position:absolute;left:2px;right:2px;top:2px;bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#0B0D0E,transparent 9%,transparent 91%,#0B0D0E),linear-gradient(#0A0C0D,#23292C 10px,#121517 22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.ga .sk .well::before{content:"";position:absolute;left:2px;right:2px;top:2px;bottom:0;border-radius:11px 11px 0 0;background:linear-gradient(90deg,#0B0D0E,transparent 9%,transparent 91%,#0B0D0E),linear-gradient(#0A0C0D,#23292C 10px,#121517 22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
 .ga .sk .cap{position:absolute;left:2px;right:2px;top:2px;height:calc(var(--d) - 8px);transform-origin:50% 60%;transform:translateY(calc((4 - var(--sk-h))*1px)) scaleX(calc(1 - (4 - var(--sk-h))*.0025))}
 .ga .sk .cap i{position:absolute;display:block}
-.ga .sk .wall{left:0;right:0;top:50%;bottom:-14px;border-radius:10px;background:linear-gradient(90deg,rgba(0,0,0,.30),transparent 14%,transparent 86%,rgba(0,0,0,.30)),linear-gradient(var(--cap-w1) calc(100% - 16px),var(--cap-w2) calc(100% - 7px))}
-.ga .sk .top{inset:0;overflow:hidden;border-radius:10px;background:linear-gradient(var(--cap-1),var(--cap-2) 62%,var(--cap-3));box-shadow:inset 0 1px 0 #fff,inset 1.500px 0 1px -1px rgba(255,255,255,.9),inset -1.500px 0 1px -1px rgba(255,255,255,.7),inset 0 -1.500px 1px rgba(255,255,255,.75)}
+.ga .sk .wall{left:0;right:0;top:50%;bottom:-14px;border-radius:11px;background:linear-gradient(90deg,rgba(0,0,0,.30),transparent 14%,transparent 86%,rgba(0,0,0,.30)),linear-gradient(var(--cap-w1) calc(100% - 16px),var(--cap-w2) calc(100% - 7px))}
+.ga .sk .top{inset:0;overflow:hidden;border-radius:11px;background:linear-gradient(var(--cap-1),var(--cap-2) 62%,var(--cap-3));box-shadow:inset 0 1px 0 #fff,inset 1.500px 0 1px -1px rgba(255,255,255,.9),inset -1.500px 0 1px -1px rgba(255,255,255,.7),inset 0 -1.500px 1px rgba(255,255,255,.75)}
 /* finger dish */
 .ga .sk .top::before{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:15px;border-radius:6px;background:linear-gradient(rgba(20,28,34,.20),rgba(20,28,34,.05) 45%,rgba(255,255,255,.55));box-shadow:0 1px 0 rgba(255,255,255,.7)}
 /* shade the frame throws on a sunken cap: longer and darker the deeper it is */
