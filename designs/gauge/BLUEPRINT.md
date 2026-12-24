@@ -18,11 +18,11 @@ Exact values are in `tokens.css`; use them unchanged. `reference.html` shows eve
 
 **Type:** Barlow Semi Condensed 600 for numbers and titles (20 titles, 24 values, 36 to 42 for the main value), Barlow 500 and 600 for text: 15, labels 13, never smaller. Tabular digits. Both in `fonts/`.
 
-**Meter window:** recessed 8 px radius window with a thin dark frame and inner shadow. The face is neutral white by day and near black at night, never cream or yellow. Fine scale, stronger marks at start, middle and end, red limit band, orange needle with a soft shadow, black cover over the pivot. Value and label sit below on the plate. Numbers on the scale only where they end up at 13 px or more.
+**Meter window:** three nested shapes. Outside, a raised bezel, 2.5 px wide, radius 12, only a shade off its plate (`#E4E7E9` to `#D3D8DB` by day, `#4A4E52` to `#383C3F` at night), never white or chrome, with a 1 px light edge at the top that fades out halfway down and a soft shadow under it. Inside it a 1.5 px dark frame, radius 9.5. Then the glass, radius 8, clearly shaded from the top edge. The bezel never gets thinner in the corners, and 3 px of plate stay visible around it. Tuner windows have the same bezel, and so does the round dial, there 5.5 px wide. The face is neutral white by day and near black at night, never cream or yellow. Fine scale, stronger marks at start, middle and end, red limit band, orange needle with a soft shadow, domed metal cap over the pivot, light at the top and darker below (`#9A9DA0` to `#6D7174` in the visible part at night, a calm dark grey, `#454B4F` to `#33393C`, by day). Value and label sit below on the plate. Numbers on the scale only where they end up at 13 px or more.
 
 **Which part for what**
 - Small meter: a value with a range. Three to five per screen
-- Large round dial with a chrome ring: the one main value, at most one per screen
+- Large round dial: the one main value, at most one per screen
 - Counter with rolling black drums: totals; the last drum is orange if it counts tenths, with a point before it. Zeros in front are dimmed. Compact drums (21 x 28) where the counter shares a plate with other values
 - Tuner scale: a lit window with ticks and one pointer, for time, progress, or picking from a range. For fixed steps the scale moves under the pointer
 - Segment chart: columns of small blocks over faint unlit ones, for history. The current column is orange
@@ -40,7 +40,7 @@ Exact values are in `tokens.css`; use them unchanged. `reference.html` shows eve
 
 ## Platforms
 
-- iPhone: three columns, main keys 60 px high at the bottom. macOS menu bar: one cabinet, 352 px wide, radius 26, holds all plates with 12 px around them and 8 px between, so the plates stay 328 px wide (screen `cabinet`). Three meters in a row under the header, then a plate each for totals, lamp windows and history.
+- iPhone: three columns, main keys 60 px high at the bottom. macOS menu bar: one cabinet, 352 px wide, radius 26, holds all plates with 12 px around them and 8 px between, so the plates stay 328 px wide (screens `panel` and `cabinet`). That visible cabinet edge is the bezel: a 1 px light rim, white 30 % at the top (16 % at night) fading out halfway down, a thin dark outline and one soft shadow. Never plates floating without it. Three meters in a row under the header, then a plate each for totals, lamp windows and history.
 - Desktop: main dial left over two rows, meters beside it, a full-width scale or chart, switches at the bottom.
 - Watch: one dial on black; a warning fills the screen in amber with one key. Widgets: up to three meters, or one plate with a counter.
 - Web: `tokens.css` and the meter, latch key and counter code in `reference.html`. Native: draw meters and latch keys as vectors with the same proportions and animate the one height value with a plain ease-out, no bitmaps.
@@ -55,7 +55,7 @@ Exact values are in `tokens.css`; use them unchanged. `reference.html` shows eve
 ## Never
 
 - Cream or yellowed faces, amber glow behind scales
-- Screws, wood, brushed metal, rust, glass glare, LCD fonts
+- Screws, wood, brushed metal, chrome or shiny bezels, rust, glass glare, LCD fonts
 - A gauge for something without a range
 - Orange as decoration, amber for anything but a passed limit
 - A plate inside a plate, or shadows from more than one direction
