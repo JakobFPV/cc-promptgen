@@ -37,6 +37,8 @@ Each folder holds the rules (`BLUEPRINT.md`), the values (`tokens.css`) and a li
 /plugin install cc-promptgen@jakobfpv
 ```
 
+**For the design templates:** install the [GitHub command-line tool](https://cli.github.com) and log in once with `gh auth login`. Claude Code uses it to fetch the template you pick, and to create the private repository for a new project.
+
 **Claude on the web or desktop:** download this repository as a ZIP (*Code → Download ZIP*) and unpack it. Zip the folder `skills/cc-promptgen` and upload that ZIP as a skill in Claude's settings.
 
 ## Use
